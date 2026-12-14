@@ -1,7 +1,7 @@
 // Vrednost drevesa samo iz premera debla (sken) in lokacije (GPS). Modelni izračun, ni cenitev.
 // Vir formul in privzetih vrednosti: baza znanja, raziskave/2026-12-12-nadomestna-vrednost-iz-skena-in-gps.md.
 // A) CAVAT, vrednost za skupnost: UVF × presek × CTI × dostopnost × ambient × funkcija × življenjska doba.
-// B) Vrednost drevesa (cena enako velikega drevesa iz drevesnice) in strošek poseka po dunajskem pravilu (Janove odločitve 12. 12. 2026). Vsi zneski z DDV.
+// B) Vrednost drevesa (cena enako velikega drevesa iz drevesnice) in strošek poseka po dunajskem pravilu. Vsi zneski z DDV.
 
 export const CAVAT = { uvfGbp: 24.59, eurGbp: 1.15, cti: 1.5, dostopnost: 1, ambient: 1, funkcija: 1, doba: 0.95 };
 
@@ -51,14 +51,14 @@ export function nadomestitev({ d, rodIme, visina, agbKg }) {
 export const naTisoc = (v) => Math.round(v / 1000) * 1000;
 export const naSto = (v) => Math.round(v / 100) * 100;
 
-// Cena ogljika: samo družbeni strošek UBA 2025, 345 € na tono CO₂ (Janova odločitev 12. 12. 2026). Tržna cena se ne prikazuje.
+// Cena ogljika: samo družbeni strošek UBA 2025, 345 € na tono CO₂. Tržna cena se ne prikazuje.
 export const UBA_EUR_T = 345;
 export const ogljikLetno = (e) => e.co2_per_year_kg.map((kg) => kg / 1000 * UBA_EUR_T);
 export const ogljikZaloga = (e) => e.co2_t.map((t) => t * UBA_EUR_T);
 // letne storitve: čistejši zrak + letna vezava CO₂. Meteorna voda, hlajenje stavb in vrednost drevesa niso vštete.
 // Zrak: samo PM2,5 po ceni škode Defra 2025 (114 £ na kg, 1,15 € za funt). PM10 nima lastne cene, zato delci niso šteti dvakrat. Plini niso ovrednoteni.
 export const DEFRA_EUR_KG = 114 * 1.15;
-// PM2,5 po ljubljanskem modelu (enako kot modelni drevesi; Janova odločitev V6, D3, 13. 12. 2026), rezerva Nowak 2013
+// PM2,5 po ljubljanskem modelu (enako kot modelni drevesi), rezerva Nowak 2013
 export const zrak = (e) => (e.pm25_g_per_year_lj_range || e.pm25_g_per_year).map((g) => g / 1000 * DEFRA_EUR_KG);
 export const storitve = (e) => { const z = zrak(e), o = ogljikLetno(e); return [z[0] + o[0], z[1] + o[1]]; };
 export const DATUM_IZRACUNA = '2026-12-12';

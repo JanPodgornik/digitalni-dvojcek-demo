@@ -1,8 +1,144 @@
 {
  "schemaVersion": "1.0.0",
  "updated": "2026-12-14",
- "title": "Digitalni dvojček parka · vzorec kataloga",
+ "title": "Digitalni dvojček parka · sintetično vzorčno drevo",
  "base_url": "./",
  "license": "CC-BY-4.0",
- "trees": []
+ "trees": [
+  {
+   "id": "vzorec",
+   "slug": "vzorcno-drevo",
+   "aliases": [
+    "vzorec"
+   ],
+   "name": "Vzorčno drevo",
+   "taxon": {
+    "scientificName": "Tilia cordata Mill.",
+    "vernacularName": {
+     "sl": "lipovec"
+    },
+    "species": "./vrste/tilia-sp.json"
+   },
+   "thumbnail": {
+    "file": "./drevesa/vzorec/slicica.svg",
+    "bytes": 44678,
+    "sha256": "6ac11c268662356020f4d4fd84c2eb6ec617342ee04c9c752b0c3d508cb4521a"
+   },
+   "summary": {
+    "height_m": 15.03,
+    "crown_spread_m": 8.87,
+    "dbh_cm": 48.3,
+    "dbh_estimated": false,
+    "crown_projection_area_m2": 78.0,
+    "crown_volume_m3": 608.5,
+    "crown_asymmetry_m": 0.4,
+    "root_protection_radius_m": 5.8,
+    "eco": {
+     "carbon_t": [
+      0.48,
+      0.67
+     ],
+     "co2_t": [
+      1.59,
+      2.69
+     ],
+     "co2_per_year_kg": [
+      42.0,
+      131.0
+     ],
+     "o2_per_year_kg": [
+      30.0,
+      96.0
+     ],
+     "pm10_g_per_year_lj": 106.0,
+     "pm25_g_per_year_lj": 16.0,
+     "o2_person_share": [
+      0.1,
+      0.31
+     ],
+     "transpiration_l_per_hot_day": [
+      51.0,
+      193.0
+     ],
+     "stormwater_retained_m3_per_year": [
+      11.9,
+      28.0
+     ],
+     "equivalent_young_trees_crown": 25,
+     "total_annual_services_eur_per_year": [
+      16.0,
+      48.0
+     ],
+     "replacement_capital_eur": [
+      33600.0,
+      39400.0
+     ],
+     "pm10_g_per_year_lj_range": [
+      84.03,
+      132.08
+     ],
+     "pm25_g_per_year_lj_range": [
+      11.39,
+      20.62
+     ],
+     "co2_qsm_range_t": [
+      1.59,
+      2.69
+     ]
+    },
+    "height_range_m": [
+     14.77,
+     15.03
+    ],
+    "crown_projection_range_m2": [
+     78.0,
+     78.4
+    ],
+    "dbh_range_cm": [
+     46.5,
+     50.2
+    ],
+    "crown_volume_range_m3": [
+     487.0,
+     669.0
+    ]
+   },
+   "compare_media": {
+    "elevation": {
+     "file": "./drevesa/vzorec/risbe/tus-poletje-elevation.svg",
+     "px_per_m": 60.0,
+     "origin_px": [
+      441.0,
+      959.0
+     ],
+     "width_px": 882,
+     "height_px": 983
+    },
+    "plan": {
+     "file": "./drevesa/vzorec/risbe/tloris-poletje-plan.svg",
+     "px_per_m": 70.0,
+     "origin_px": [
+      514.5,
+      514.5
+     ],
+     "width_px": 1029,
+     "height_px": 1029
+    }
+   },
+   "seasons": [
+    "zima",
+    "poletje"
+   ],
+   "styles": [
+    "tus",
+    "tloris"
+   ],
+   "views": [
+    "risba",
+    "xray",
+    "3d"
+   ],
+   "tree_file": "./drevesa/vzorec/drevo.json"
+  }
+ ]
 }

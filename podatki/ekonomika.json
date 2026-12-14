@@ -1,0 +1,48 @@
+{
+ "label": "modelne ocene (sintetični vzorec)",
+ "date": "2026-12-14",
+ "prices": {
+  "carbon_eur_per_t_co2": 345,
+  "pm25_eur_per_kg": 131.1
+ },
+ "trees": {
+  "vzorec": {
+   "dbh_cm": 48.3,
+   "dbh_estimated": false,
+   "equation_extrapolated": false,
+   "air_pm25_eur_per_year": [
+    1.49,
+    2.7
+   ],
+   "carbon_annual_eur_per_year": [
+    14.37,
+    45.32
+   ],
+   "services_eur_per_year": [
+    15.86,
+    48.02
+   ],
+   "carbon_stored_eur": [
+    547.0,
+    930.0
+   ],
+   "stormwater_avoided_eur_per_year": [
+    0.0,
+    0.0
+   ],
+   "cooling_eur_per_year": [
+    0.0,
+    0.0
+   ],
+   "cavat_eur": 73834.0,
+   "investment_value_eur": 36462.0,
+   "removal_total_eur": 1228.0,
+   "wood_m3": 2.52,
+   "vienna_rule": {
+    "saplings": 11,
+    "planted": 16,
+    "cost_eur": 16593.0
+   }
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "hrast-10let": {
+  "slug": "hrast-10let",
+  "name": "Hrast (10 let)",
+  "metrics": {
+   "h": 7.0,
+   "d": 4.0,
+   "k": 12.6,
+   "dbh_cm": 14.5,
+   "dez": 3.4,
+   "co2": 0.17,
+   "o2": 17,
+   "pm10": 17,
+   "pm25": 2.2,
+   "nad": 6900,
+   "nadN": 4,
+   "nadPos": 6,
+   "eur": 8.5,
+   "vr": 6700,
+   "aln": 5000
+  },
+  "media": {
+   "elevation": {
+    "file": "podatki/referenca/vzorec-hrast-10let-elevation.svg",
+    "width_px": 1024,
+    "height_px": 1536,
+    "px_per_m": 180,
+    "origin_px": [
+     512,
+     1460
+    ]
+   },
+   "plan": {
+    "file": "podatki/referenca/vzorec-hrast-10let-plan.svg",
+    "width_px": 1024,
+    "height_px": 1024,
+    "px_per_m": 180,
+    "origin_px": [
+     512,
+     512
+    ]
+   }
+  },
+  "note": "preprost sintetični obris za vzorec"
+ },
+ "sadika": {
+  "slug": "sadika",
+  "name": "Sadika lipe",
+  "metrics": {
+   "h": 3.8,
+   "d": 1.4,
+   "k": 1.5,
+   "dbh_cm": 3.9,
+   "dez": 0.4,
+   "co2": 0.0048,
+   "o2": 2.0,
+   "pm10": 1.8,
+   "pm25": 0.19,
+   "nad": 530,
+   "nadN": 1,
+   "nadPos": 1,
+   "eur": 1.0,
+   "vr": 530,
+   "aln": 530
+  },
+  "media": {
+   "elevation": {
+    "file": "podatki/referenca/vzorec-sadika-elevation.svg",
+    "width_px": 1024,
+    "height_px": 1536,
+    "px_per_m": 340,
+    "origin_px": [
+     512,
+     1460
+    ]
+   },
+   "plan": {
+    "file": "podatki/referenca/vzorec-sadika-plan.svg",
+    "width_px": 1024,
+    "height_px": 1024,
+    "px_per_m": 500,
+    "origin_px": [
+     512,
+     512
+    ]
+   }
+  },
+  "note": "preprost sintetični obris za vzorec"
+ }
+}

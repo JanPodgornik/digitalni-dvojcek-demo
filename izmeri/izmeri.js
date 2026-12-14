@@ -327,7 +327,7 @@ function preracunajFotoDrevo() {
   const H = platnoDrevo.razdalja('h') / pxM * L, O = platnoDrevo.razdalja('o') / pxM * L;
   // naklon telefona: vsaka stopinja da 1 do 3,4 % napake višine (raziskava 13. 12. 2026), sredina 2,2 % na stopinjo nad 2°.
   // Brez podatka o naklonu (naložena fotografija, telefon brez senzorja) prištejemo 15 %, kar ustreza
-  // neznanemu nagibu okoli 5 do 10° (geometrija: 5° da 5 do 11 %, 10° da 10 do 20 % podcenitve; Janova odločitev V10).
+  // neznanemu nagibu okoli 5 do 10° (geometrija: 5° da 5 do 11 %, 10° da 10 do 20 % podcenitve).
   const brezNaklona = S.nagib == null;
   const nagib = brezNaklona ? 0.15 : Math.max(0, Math.abs(S.nagib) - 2) * 0.022;
   const relH = Math.hypot(0.07, relM, nagib), relO = Math.hypot(0.09, relM);

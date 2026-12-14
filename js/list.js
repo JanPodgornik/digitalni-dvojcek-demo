@@ -65,7 +65,7 @@ function oknoStatike(k, d, gumb) {
 }
 
 // ekonomske ocene v evrih: vrednost je sredina razpona, letne storitve se ne prekrivajo
-// vrednost drevesa (cena enako velikega drevesa iz drevesnice) in dunajsko pravilo iz premera, višine, rodu in suhe mase (Janove odločitve 12. 12. 2026)
+// vrednost drevesa (cena enako velikega drevesa iz drevesnice) in dunajsko pravilo iz premera, višine, rodu in suhe mase
 const nadomD = (e) => { const dr = st.drevo, k = e.economics;
   return k?.basal_area_cm2 ? nadomestitev({ d: premer(k.basal_area_cm2), rodIme: rod(dr?.taxon?.scientificName), visina: dr?.metrics?.height_m?.value, agbKg: e.aboveground_biomass_kg }) : null; };
 const tisocice = (x) => Math.round(x / 1000) * 1000;

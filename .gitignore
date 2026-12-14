@@ -1,8 +1,7 @@
 # Podatki se nikoli ne objavijo v tem repozitoriju
-drevesa/
+drevesa/*
 oblak/
 risbe/
-podatki/ekonomika.json
 podatki/kdo-zivi/
 media/
 *.laz
@@ -18,3 +17,7 @@ media/
 *.jpg
 *.webp
 .env*
+
+# Izjema: sintetično vzorčno drevo (vzorec/ustvari_vzorec.py), ni meritev
+!drevesa/vzorec/
+!drevesa/vzorec/**

@@ -1,7 +1,5 @@
 // Razdelek »Kam naprej« na koncu pogleda »Podrobno«: kje je tehnologija uporabna in kaj bi izboljšalo natančnost.
 // Naloži se šele, ko bralec razdelek odpre (začetni mobilni prenos ostane pod 700 kB).
-// Vir: povezava/raziskava-uporaba-projekta-2026-12-13.md z Janovimi pripombami 13. 12. 2026.
-// Predelano 13. 12. 2026 po Janovi pripombi: »cel ta del predelaj (po alinejah brez 1, 2 3,) razmisli o vsebini«.
 // Prejšnja različica z devetimi sklopi je v varnostni kopiji pred-rundo-2.
 import { $ } from './util.js';
 

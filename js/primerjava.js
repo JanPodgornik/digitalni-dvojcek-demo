@@ -61,7 +61,7 @@ function drugo() {
   if (b && b !== a) return b;
   const oreh = st.kat.trees.find((t) => t.slug === 'oreh');
   if (oreh && oreh !== a) return oreh;
-  return [...st.kat.trees].filter((t) => t !== a).sort((x, y) => y.summary.height_m - x.summary.height_m)[0];
+  return [...st.kat.trees].filter((t) => t !== a).sort((x, y) => y.summary.height_m - x.summary.height_m)[0] || a;   // z enim drevesom v katalogu primerjava z njim samim
 }
 const sred = (a) => (a ? sredina(a) : null);
 // letne storitve brez meteorne vode. Katalog ima samo vsoto, delež vode je m³ krat 0,80 do 1,80 €.

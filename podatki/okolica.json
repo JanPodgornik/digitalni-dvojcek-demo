@@ -1,0 +1,31 @@
+{
+ "method": "vzorec: brez stavb in brez neprepustnih tal",
+ "source": "sintetični vzorec",
+ "date": "2026-12-14",
+ "defaults": {
+  "radius_m": 18.0
+ },
+ "trees": {
+  "vzorec": {
+   "size_weight": 1.0,
+   "buildings_within_18_m": [],
+   "cooling_kwh_per_year": [
+    0.0,
+    0.0
+   ],
+   "cooling_eur_per_year": [
+    0.0,
+    0.0
+   ],
+   "impervious_share_under_crown": 0.0,
+   "stormwater_avoided_m3_per_year": [
+    0.0,
+    0.0
+   ],
+   "stormwater_avoided_eur_per_year": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

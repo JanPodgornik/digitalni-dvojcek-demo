@@ -1,6 +1,6 @@
 // Vsa uredniška besedila vmesnika na enem mestu (uvod, opisi slogov, navodila ob orodjih, blok o projektu, noga).
 // Pravila: brez pomišljajev in podpičij, narekovaji »…«, decimalna vejica, presledek pred enoto, razpon z besedo »do«.
-// Vir: Janov pregledan dokument »Besedila za Digitalni dvojček parka« (11. 12. 2026). Dejstva o drevesih in vrstah niso tu, so v podatkih.
+// Dejstva o drevesih in vrstah niso tu, so v podatkih.
 
 export const NASLOV = 'Digitalni dvojček parka';
 // Na telefonu je v glavi prostor samo za kratko različico.
@@ -233,7 +233,7 @@ export const LIST = {
       '<li><b>Sajenje, nega in posek:</b> prišteli smo posek starega drevesa, odvoz lesa, frezanje štora, sajenje in 5 let zalivanja.</li>',
       '<li><b>Z DDV</b>, kot plačamo kupci.</li></ol>'].join(''),
     nadomestitev: 'Nadomestitev z mladimi drevesi',
-    // Janovo končno besedilo za javnost (12. 12. 2026), dunajsko pravilo se tu ne omenja
+    // končno besedilo za javnost, dunajsko pravilo se tu ne omenja
     dunaj: (n, pos, strokovno) => `Da bi nadomestili eno veliko drevo, bi morali posaditi ${n} mladih dreves. ${strokovno ? `Ker se približno tretjina sadik v prvih petih letih ne prime, jih je treba posaditi ${pos}. ` : ''}Znesek zajema posek starega drevesa, sajenje in pet let zalivanja. Enako senco in hlad bodo mlada drevesa dajala šele čez nekaj desetletij.`,
     neSestevaj: 'Zneska odgovarjata na različni vprašanji, zato se ne seštevata. Cene vključujejo DDV.',
     fZrak: 'masa zajetih delcev PM2,5 na leto × 131 € na kg',
@@ -323,7 +323,7 @@ export const VEJICA = {
   podpis: 'List in plod, botanična tabla 1:1',
   rod: 'ilustracija rodu, vrsto določimo na terenu',
   samoRod: ['t003', 't004'],
-  // t005: na vejici je kostanj namesto bukovega žira (Janov pregled 13. 12. 2026), zato se ne kaže do nove risbe
+  // t005: na vejici je kostanj namesto bukovega žira, zato se ne kaže do nove risbe
   skrite: ['t005'],
   alt: (ime) => `${ime}: list, vejica in plod, botanična ilustracija`,
 };

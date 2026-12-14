@@ -414,7 +414,7 @@ path.ig-p, path.ig-s { stroke: none; }
   .ig-merilo { --v: 400px; }
 }
 
-/* popravki po Janovih pripombah: korenine, fotografiji z dronom */
+/* popravki: korenine, fotografiji z dronom */
 .ig-kor-pas { fill: var(--hrast-svetla); stroke: var(--hrast); stroke-width: 1; stroke-dasharray: 4 4; }
 .ig-kor-deblo { fill: var(--hrast); }
 .ig-kor-crta { fill: none; stroke: var(--siva); stroke-width: 1; }
