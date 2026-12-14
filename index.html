@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digitalni dvojček parka · 6 dreves</title>
+<meta name="description" content="Šest parkovnih dreves: risbe v merilu 1:100, oblak točk MLS in podatki za javnost in stroko.">
+<meta property="og:title" content="Digitalni dvojček parka">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Šest parkovnih dreves: risbe v merilu 1:100, oblak točk MLS in podatki.">
+<meta name="theme-color" content="#F6F4EE">
+<link rel="icon" href="data:,">
+<!-- Kritični CSS (pod 3 kB): samo ozadje, pisava in rezervirane višine za prvi izris brez poskoka.
+     Vrednosti so prepisane iz styles/tokens.css, ki ostane edini vir. Vse drugo je v styles/. -->
+<style>
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F6F4EE;color:#171D1A;font:1.0625rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+.glava-vrstica{min-height:56px;border-bottom:1px solid #E2DFD6}
+.izbirnik{min-height:69px;border-bottom:1px solid #E2DFD6}
+.glava h1{margin:0;font:italic 400 1.0625rem/1.2 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+.naslov-drevesa h2{margin:0;font:400 1.75rem/1.1 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+.tabla{background:#fff;border:1px solid #E2DFD6}
+.oder{position:relative;margin:0 auto;width:min(100%,calc(var(--ar,.75)*62svh));aspect-ratio:var(--ar,.75);overflow:hidden}
+.celozaslon,.lupa,.namizje3d{display:none}
+@media (min-width:1024px){body{font-size:1rem}.glava{min-height:68px;border-bottom:1px solid #E2DFD6}.izbirnik{min-height:0;border:0}}
+</style>
+<link rel="stylesheet" href="./styles/tokens.css">
+<link rel="stylesheet" href="./styles/layout.css">
+<link rel="stylesheet" href="./styles/components.css">
+<link rel="modulepreload" href="./app.js">
+<link rel="modulepreload" href="./js/util.js">
+<link rel="modulepreload" href="./js/state.js">
+<link rel="modulepreload" href="./js/besedila.js">
+<link rel="modulepreload" href="./js/geometry.js">
+<link rel="modulepreload" href="./js/stage2d.js">
+<link rel="modulepreload" href="./js/measure2d.js">
+<link rel="modulepreload" href="./js/render.js">
+<link rel="modulepreload" href="./js/view3d.js">
+<link rel="modulepreload" href="./js/slots.js">
+<link rel="modulepreload" href="./js/infografika.js">
+
+<link rel="preload" href="./podatki/katalog.json" as="fetch" crossorigin>
+</head>
+<body>
+<header class="glava">
+ <div class="glava-vrstica">
+  <button type="button" class="g-drevo" id="gDrevo" aria-haspopup="dialog" aria-expanded="false" aria-controls="drevesa"><img id="gDrevoSlika" alt="" width="30" height="36" decoding="async"><span id="gDrevoIme">Izberi drevo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="glava-naslov">
+   <h1>Digitalni dvojček parka</h1>
+   <p class="glava-podnaslov" id="podnaslov"><span class="samo-telefon">6 dreves · 3D MLS in 1:100</span><span class="od-tablice">6 parkovnih dreves · 3D MLS in risbe 1:100</span></p>
+  </div>
+  <div class="segment nacin" role="group" aria-label="Raven prikaza">
+   <button type="button" id="nJavnost" aria-pressed="true">Na kratko</button>
+   <button type="button" id="nStroka" aria-pressed="false">Podrobno</button>
+  </div>
+ </div>
+ <div class="zastor" id="zastor" hidden></div>
+ <nav class="izbirnik" id="drevesa" aria-label="Izbira drevesa"></nav>
+</header>
+
+<main>
+ <details class="uvod" id="uvod" open>
+  <summary>O prikazu</summary>
+  <p id="uvodBesedilo"></p>
+ </details>
+ <div class="naslov-drevesa">
+  <p class="oznaka" id="tablica"></p>
+  <h2 id="imeDrevesa">…</h2>
+  <p class="latinsko" id="latinsko"></p>
+ </div>
+
+ <div class="studio">
+  <!-- levo: tabla 1:100 z orodji -->
+  <section class="studio-risba" aria-label="Risba v merilu 1:100">
+   <div class="tabla">
+    <div class="oder" id="oder">
+     <div class="platno" id="platno"><svg class="meritev-svg" id="meritevSvg" aria-hidden="true"><line id="meritevCrta"/></svg></div>
+     <div class="rocaj" id="rocaj" role="slider" tabindex="0" aria-label="Zavesa X-Ray" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+     <div class="tm" id="tmA" tabindex="0" aria-label="Začetna točka meritve"></div>
+     <div class="tm" id="tmB" tabindex="0" aria-label="Končna točka meritve"></div>
+     <div class="nalaga" id="nalaga">Nalagam risbo …</div>
+    </div>
+    <div class="tabla-letev">
+     <div class="merilo" id="merilo" aria-hidden="true"><div class="merilo-letev"><i></i><i></i></div><div class="merilo-stevilke"><span>0</span><span></span><span></span></div></div>
+     <div class="oznaka-risbe" id="oznakaRisbe"></div>
+     <a class="pdf-tabla" id="gPdf" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>PDF A3</a>
+    </div>
+   </div>
+
+   <!-- kontekstna pasova: vidna samo, ko je orodje vklopljeno -->
+   <div class="pas" id="pasXray" hidden>
+    <div class="segment" role="group" aria-label="Način X-Ray">
+     <button type="button" id="xZavesa" aria-pressed="true">Zavesa</button>
+     <button type="button" id="xProsojnost" aria-pressed="false">Prosojnost</button>
+    </div>
+    <label for="xDrsnik" id="xOznaka" class="samo-bralnik">Zavesa</label>
+    <input type="range" id="xDrsnik" min="0" max="100" value="50">
+    <p class="namig" id="xNamig"></p>
+   </div>
+   <div class="pas" id="pasMeri" hidden>
+    <span class="namig" id="trakBesedilo" role="status"></span>
+    <button type="button" class="gumb" id="zapriMeri">Zapri merjenje</button>
+    <div class="meritev-izid" id="meritevIzid" aria-live="polite"></div>
+   </div>
+
+   <div class="pas pas-senca" id="pasSenca" hidden>
+    <label for="sencaUra">Ura <output id="sencaUraIzpis" for="sencaUra">15:00</output></label>
+    <input type="range" id="sencaUra" min="360" max="1200" step="15" value="900">
+    <button type="button" class="gumb" id="sencaAnimiraj" aria-pressed="false"></button>
+    <div class="segment" role="group" aria-label="Datum">
+     <button type="button" data-datum="jun" aria-pressed="true"></button>
+     <button type="button" data-datum="mar" aria-pressed="false"></button>
+     <button type="button" data-datum="dec" aria-pressed="false"></button>
+    </div>
+    <div class="segment" role="group" aria-label="Sloji na tlorisu">
+     <button type="button" id="sencaCeloDan" aria-pressed="false"><span class="samo-telefon">Ves dan</span><span class="od-tablice">Celodnevna senca</span></button>
+     <button type="button" id="sencaKorenine" aria-pressed="false"><span class="samo-telefon">Korenine</span><span class="od-tablice">Korenine BS 5837</span></button>
+    </div>
+    <p class="namig" id="sencaIzpis" role="status"></p>
+    <p class="namig senca-namig" id="sencaNamig"></p>
+   </div>
+
+   <!-- raven 1: slog in sezona -->
+   <div class="raven raven-1">
+    <div class="segment trak" id="slogi" role="group" aria-label="Slog risbe"></div>
+    <div class="segment sezone" role="group" aria-label="Sezona">
+     <button type="button" data-sezona="zima">Zima</button>
+     <button type="button" data-sezona="poletje">Poletje</button>
+     <button type="button" data-sezona="jesen">Jesen</button>
+    </div>
+   </div>
+   <!-- raven 2: orodja -->
+   <div class="raven raven-2 orodna">
+    <div class="segment" role="group" aria-label="Orodja">
+     <button type="button" id="gXray" aria-pressed="false">X-Ray</button>
+     <button type="button" id="gMeri" aria-pressed="false">Meri</button>
+     <button type="button" id="gSenca" class="samo-stroka" aria-pressed="false">Senca</button>
+    </div>
+    <button type="button" class="gumb" id="gPonastavi" hidden>Nazaj na 1:100</button>
+   </div>
+   <p class="podpis" id="opisRisbe"></p>
+  </section>
+
+  <!-- desno: 3D oblak (telefon: zaklenjena kartica, namizje: stalni pogled) -->
+  <section class="studio-3d" aria-label="3D oblak točk">
+   <div class="k3d-kartica mobilni3d">
+    <div class="k3d-glava"><h2>3D oblak točk</h2><span class="proracun" id="k3dProracun"></span></div>
+    <div class="k3d-okvir"><div class="k3d" id="k3d"><img id="k3dSlika" alt="Naris oblaka točk v barvi lesa z globinskim senčenjem" decoding="async"><span class="k3d-znacka">od strani</span></div></div>
+    <button type="button" class="gumb gumb-glavni" id="odkleni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Odpri v 3D</button>
+    <p class="podpis" id="k3dOpis"></p>
+   </div>
+   <div class="namizje3d" id="namizje3d">
+    <div class="zaboj3d" id="zaboj3dN">
+     <div class="kot3d"><span>3D oblak točk</span><span id="stanje3dN"></span><span class="namig3d" id="namig3dN"></span></div>
+     <div class="izgubljen" id="izgubljenN"><img alt="Naris oblaka točk"><button type="button" class="gumb">Znova naloži</button></div>
+    </div>
+    <div class="kontrole3d" id="kontrole3dN"></div>
+    <p class="podpis">Vrti z miško. Za povečavo najprej klikni v oblak, nato zavrti kolešček. Dvojni klik vrne pogled od strani.</p>
+   </div>
+  </section>
+ </div>
+
+ <!-- infografika: mere in ekološke funkcije s piktogrami (js/infografika.js) -->
+ <section class="razdelek infografika samo-javnost" id="infografika" aria-labelledby="igNaslov">
+  <div class="razdelek-glava"><h2 id="igNaslov">Drevo v številkah</h2><span class="oznaka"><span id="igOznaka"></span> · <button type="button" class="povezava" id="igPodrobno"></button></span></div>
+  <div class="ig-mreza" id="igMreza"></div>
+  <p class="podpis ig-opomba" id="igOpomba"></p>
+ </section>
+ <!-- primerjava štirih dreves v istem merilu in pasica nadomestitve (js/primerjava.js, ?cmp=) -->
+ <section class="razdelek primerjava" id="razPrimerjava" aria-labelledby="cmpNaslov">
+  <div class="razdelek-glava"><h2 id="cmpNaslov">Primerjava v merilu 1:100</h2><span class="oznaka" id="cmpOznaka">štiri drevesa ob isti talni črti</span></div>
+  <div id="cmpTelo"></div>
+ </section>
+ <!-- fotografiji z dronom: razdelek se pokaže samo, ko sta v drevo.json pravi fotografiji -->
+ <section class="razdelek samo-javnost" aria-labelledby="zrakNaslov">
+  <div class="razdelek-glava"><h2 id="zrakNaslov">Drevo iz zraka</h2><span class="oznaka">fotografiji z dronom</span></div>
+  <div class="ig-zrak" id="igZrak"></div>
+ </section>
+
+ <!-- podatkovni list drevesa, samo v pogledu »Podrobno« (js/list.js) -->
+ <section class="pod-list samo-stroka" id="podList" aria-labelledby="plNaslov"></section>
+
+ <div class="urednisko">
+  <div class="stolpec" id="stolpecLevo">
+   <section class="razdelek samo-stroka" id="razMere">
+    <div class="razdelek-glava"><h2>Mere in ocene</h2><span class="oznaka">gumb ƒ odpre formulo in vire</span></div>
+    <div id="listTabela"></div>
+   </section>
+   <!-- prerez po višini iz 3D oblaka (js/rezina.js), oblak se na telefonu naloži šele ob kliku -->
+   <section class="razdelek samo-stroka" id="razRezina" aria-labelledby="rezNaslov">
+    <div class="razdelek-glava"><h2 id="rezNaslov"></h2><span class="oznaka" id="rezOznaka"></span></div>
+    <div id="rezUvod"><p id="rezBesedilo"></p><button type="button" class="gumb" id="rezOdpri"></button></div>
+    <p class="podpis" id="rezStanje" role="status"></p>
+    <div class="rez-telo" id="rezTelo" hidden>
+     <div class="rez-mreza">
+      <div class="rez-levo">
+       <canvas class="rez-naris" id="rezNaris" role="img" aria-label="Drevo od strani z rezalno črto, potjo težišča in širino krošnje po višini"></canvas>
+       <ul class="rez-legenda" id="rezLegenda"></ul>
+      </div>
+      <canvas class="rez-platno" id="rezPlatno" role="img" aria-label="Prerez drevesa od zgoraj na izbrani višini"></canvas>
+     </div>
+     <div class="rez-kontrole">
+      <label for="rezZ">Višina <output id="rezZIzpis" for="rezZ"></output></label>
+      <input type="range" id="rezZ" min="0.2" max="20" step="0.1" value="1.3">
+      <div class="segment" role="group" aria-label="Debelina pasu">
+       <button type="button" data-rez-d="0.25" aria-pressed="true">±0,25 m</button>
+       <button type="button" data-rez-d="0.5" aria-pressed="false">±0,5 m</button>
+      </div>
+      <div class="rez-skoki">
+       <button type="button" class="gumb" data-rez-skok="dbh">1,3 m</button>
+       <button type="button" class="gumb" data-rez-skok="baza">Začetek krošnje</button>
+       <button type="button" class="gumb" data-rez-skok="naj">Najširši del</button>
+      </div>
+     </div>
+     <div class="rez-mere" id="rezMere" aria-live="polite"></div>
+     <p class="podpis" id="rezNamig"></p>
+    </div>
+   </section>
+   <!-- razširitvena točka: časovnica rasti (več zajemov istega drevesa) -->
+   <section data-slot="casovnica" hidden></section>
+   <section class="razdelek" id="razDatoteke">
+    <div class="razdelek-glava"><h2>Prenosi</h2><span class="oznaka" id="licenca"></span></div>
+    <div class="prenosi" id="prenosi"></div>
+   </section>
+  </div>
+  <div class="stolpec">
+   <!-- razširitveni točki: zvočni vodič in primerjava dveh dreves (?cmp=) -->
+   <section data-slot="zvok" hidden></section>
+   <section class="razdelek samo-stroka" id="razVrsta">
+    <div class="razdelek-glava"><h2>O vrsti</h2></div>
+    <div class="bio" id="bio"></div>
+   </section>
+   <section class="razdelek samo-stroka" id="razMetode">
+    <div class="razdelek-glava"><h2>Metode in viri</h2></div>
+    <div class="pl-metode" id="listMetode"></div>
+   </section>
+   <!-- možne dodelave projekta in uporaba tehnologije (js/naprej.js se naloži ob odprtju) -->
+   <details class="o-projektu samo-stroka" id="razNaprej"><summary>Kam naprej: uporaba tehnologije in izboljšave</summary><div id="naprejTelo" class="naprej"></div></details>
+   <section data-slot="primerjava" hidden></section>
+   <!-- razširitveni točki: AR in zemljevid parka (COPC) -->
+   <section data-slot="ar" hidden></section>
+   <section data-slot="zemljevid" hidden></section>
+  </div>
+ </div>
+
+ <details class="o-projektu" id="oProjektu"></details>
+ <p class="noga" id="noga"></p>
+</main>
+
+<div class="celozaslon" id="celozaslon" role="dialog" aria-modal="true" aria-label="Interaktivni 3D pogled">
+ <div class="cz-glava">
+  <button type="button" class="cz-krog" id="koncaj" aria-label="Končaj 3D pogled"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="cz-naslov"><b id="cz3dIme"></b><span>3D oblak točk</span></div>
+  <button type="button" class="cz-krog" id="cz3dPonastavi" aria-label="Začetni pogled"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 108-8H8M8 4L5 7l3 3"/></svg></button>
+ </div>
+ <div class="zaboj3d" id="zaboj3dM">
+  <div class="izgubljen" id="izgubljenM"><img alt="Naris oblaka točk"><button type="button" class="gumb">Znova naloži</button></div>
+  <p class="cz-namig" id="namig3dM" aria-live="polite"></p>
+  <div class="cz-kretnje" id="cz3dKretnje" hidden><span>En prst: vrti</span><span>Dva prsta: povečaj in premakni</span><span>Dvakrat tapni: začetni pogled</span></div>
+  <div class="cz-spodaj"><div class="cz-merilo" id="cz3dMerilo" hidden><i></i><span></span></div><div class="cz-legenda" id="cz3dLegenda" hidden></div></div>
+ </div>
+ <span class="samo-bralnik" id="stanje3dM" role="status">Nalagam …</span>
+ <div class="cz-orodja" id="kontrole3dM" role="toolbar" aria-label="Orodja 3D"></div>
+</div>
+<nav class="spodnja" id="spodnja" aria-label="Razdelki strani">
+ <button type="button" data-cilj="risba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3.5 0-6 2.6-6 5.6 0 1 .3 1.9.8 2.7C5.700 12 5 13.200 5 14.500 5 16.400 6.600 18 8.500 18H11v3h2v-3h2.500c1.900 0 3.500-1.600 3.500-3.500 0-1.300-.7-2.500-1.800-3.200.5-.8.8-1.700.8-2.700C18 5.600 15.500 3 12 3z"/></svg><span>Risba</span></button>
+ <button type="button" data-cilj="3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.500v-9L12 3zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg><span>3D</span></button>
+ <button type="button" data-cilj="stevilke"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Številke</span></button>
+ <button type="button" data-cilj="primerjava"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M8 20V6M16 20v-8M5 9l3-3 3 3M14 14l2-2 2 2"/></svg><span>Primerjava</span></button>
+ <button type="button" data-cilj="podatki"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Prenosi</span></button>
+</nav>
+<dialog class="okno" id="oknoMere" aria-labelledby="oknoMereNaslov"></dialog>
+<canvas class="lupa" id="lupa" aria-hidden="true"></canvas>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

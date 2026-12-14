@@ -1,0 +1,217 @@
+/* Slogi primerjave dreves. Naloži jih js/primerjava.js, da ne štejejo v začetni prenos. */
+.cmp-izbira { display: flex; flex-wrap: wrap; align-items: center; gap: var(--r2) var(--r3); }
+.cmp-ime { font-weight: 600; margin-right: auto; }
+.cmp-izberi-oznaka { font-size: var(--v-drobna); color: var(--siva); }
+.cmp-pogled-oznaka { font-size: var(--v-drobna); color: var(--siva); }
+.cmp-select { min-height: var(--tarca); min-width: 0; max-width: 100%; flex: 0 1 auto; text-overflow: ellipsis; padding: 0 var(--r3); border: 1px solid var(--las-temna); border-radius: 6px; background: var(--tabla); color: inherit; font: inherit; }
+.cmp-izbira .segment > button { padding: 0 12px; font-size: var(--v-drobna); }
+.cmp-pilula { min-height: var(--tarca); padding: 4px 14px; border: 1px solid var(--las-temna); border-radius: 999px; background: var(--tabla); color: var(--crnilo); font: 500 var(--v-drobna)/1.15 var(--sans); cursor: pointer; }
+.cmp-pilula:hover { border-color: var(--gozd); }
+.cmp-pilula[aria-pressed="true"] { background: var(--gozd); border-color: var(--gozd); color: #fff; }
+.cmp-zavihki { display: grid; grid-template-columns: 36px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr) 36px; gap: 4px; align-items: stretch; }
+.cmp-zavihki .cmp-pilula { padding: 4px 6px; font-size: var(--v-oznaka); text-align: center; border-radius: 22px; }
+.cmp-puscica { min-height: var(--tarca); padding: 0; border: 0; background: transparent; color: var(--gozd); cursor: pointer; display: grid; place-items: center; }
+.cmp-puscica svg { width: 22px; height: 22px; }
+.cmp-oder { position: relative; width: 100%; min-height: 120px; background: var(--tabla); border: 1px solid var(--las); overflow: hidden; }
+.cmp-oder.ozko { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.cmp-oder:not(.ozko) { cursor: pointer; }
+.cmp-risbe { position: absolute; left: 0; right: 0; top: 0; overflow: hidden; }
+.cmp-kos { position: absolute; display: block; max-width: none; }
+.cmp-kos svg { width: 100%; height: 100%; display: block; }
+img.cmp-kos { mix-blend-mode: multiply; pointer-events: none; }
+.cmp-oder.ozko img.cmp-kos, .cmp-oder.ozko #cmpClovek { transition: left .25s ease, top .25s ease, width .25s ease, height .25s ease; }
+.cmp-karta { position: absolute; top: 0; mix-blend-mode: multiply; will-change: transform; }
+.cmp-karta.vstop-d { animation: cmp-vstop-d .24s ease-out; }
+.cmp-karta.vstop-l { animation: cmp-vstop-l .24s ease-out; }
+.cmp-karta.vstop-d img, .cmp-karta.vstop-l img { transition: none; }
+.cmp-clovek { fill: var(--crnilo); }
+.cmp-tla { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--hrast); }
+.cmp-napis { position: absolute; margin: 0; padding: 4px 2px 6px; border: 0; border-top: 3px solid transparent; background: transparent; color: inherit; font: inherit; font-size: var(--v-drobna); line-height: 1.25; text-align: center; display: grid; gap: 1px; justify-items: center; }
+.cmp-napis b { font-weight: 600; }
+.cmp-napis span { font-variant-numeric: tabular-nums; }
+.cmp-napis small { font-size: var(--v-oznaka); color: var(--siva); }
+.cmp-napis.n-a { border-top-color: var(--gozd); }
+.cmp-napis.n-b { border-top-color: var(--hrast); }
+.cmp-napis.n-c { border-top-color: var(--cmp-c); }
+.cmp-napis.n-d { border-top-color: var(--cmp-d); }
+button.cmp-napis { cursor: pointer; border-radius: 0 0 6px 6px; }
+button.cmp-napis:hover { background: var(--papir); }
+button.cmp-napis[aria-pressed="true"] { background: var(--gozd-svetla); }
+.cmp-pike { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: var(--v-oznaka); color: var(--siva); font-variant-numeric: tabular-nums; }
+.cmp-pike i { width: 8px; height: 8px; border-radius: 50%; background: var(--las-temna); }
+.cmp-pike i.izb { background: var(--gozd); }
+.cmp-pike span { margin-left: 4px; }
+.cmp-podpis { display: flex; flex-wrap: wrap; align-items: center; gap: var(--r2); font-size: var(--v-drobna); color: var(--siva); }
+.cmp-letev { display: inline-block; height: 6px; border: 1px solid var(--crnilo); border-top: 0; }
+/* pasica »Koliko dreves nadomesti to drevo?« */
+.cmp-pasica { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--r3); padding: var(--r4); background: var(--tabla); border: 1px solid var(--las); border-left: 2px solid var(--gozd); min-width: 0; }
+.cmp-pasica h3 { margin: 0; font: 400 1.1875rem/1.3 var(--serif); }
+.cmp-merila { display: flex; flex-wrap: wrap; gap: var(--r2); }
+.cmp-poved { margin: 0; font-weight: 600; color: var(--gozd); max-width: var(--mera); }
+.cmp-anim { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--r2); min-width: 0; }
+.cmp-anim canvas { display: block; width: 100%; height: 220px; }
+.cmp-anim-noga { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--r2) var(--r3); }
+.cmp-stevec { color: var(--siva); font-size: var(--v-drobna); }
+.cmp-stevec b { font: 400 var(--v-stevilka)/1 var(--serif); color: var(--crnilo); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.cmp-anim .podpis { margin: 0; }
+.cmp-anim .podpis:empty { display: none; }
+.cmp-tabela { width: 100%; border-collapse: collapse; font-size: var(--v-mala); table-layout: fixed; }
+.cmp-tabela th, .cmp-tabela td { padding: 6px 8px 6px 0; text-align: left; vertical-align: top; border-top: 1px solid var(--las); font-weight: 400; overflow-wrap: anywhere; }
+.cmp-tabela thead th { border-top: 0; font-weight: 600; vertical-align: bottom; }
+.cmp-tabela tbody th { color: var(--siva); }
+.cmp-tabela.stiri th, .cmp-tabela.stiri td { padding-left: 8px; }
+.cmp-tabela.stiri [data-cmp-cilj] { cursor: pointer; }
+.cmp-tabela.stiri .izb { background: var(--gozd-svetla); }
+.cmp-tabela.stiri thead .izb { box-shadow: inset 0 3px 0 var(--gozd); }
+.cmp-tabela .cmp-select { width: 100%; font-weight: 600; padding: 0 var(--r2); }
+.cmp-glava-gumb { min-height: var(--tarca); width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.cmp-oz { display: block; font-size: var(--v-oznaka); color: var(--siva); }
+.cmp-stolpec { display: block; height: 6px; margin-top: 4px; background: var(--papir); }
+.cmp-tabela .izb .cmp-stolpec { background: var(--tabla); }
+.cmp-stolpec i { display: block; height: 100%; background: var(--gozd); }
+.cmp-stolpec.b i { background: var(--hrast); }
+.cmp-stolpec.c i { background: var(--cmp-c); }
+.cmp-stolpec.d i { background: var(--cmp-d); }
+.cmp-brez { color: var(--siva); }
+@media (min-width: 768px) { .cmp-anim canvas { height: 240px; } .cmp-pasica { padding: var(--r5); }
+}
+/* telefon: oder in zgoščena pasica nadomestitve sta en sklop, da sta na zaslonu hkrati */
+.cmp-skupaj, .cmp-skupaj + .cmp-podpis + #cmpTabelaBox { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.cmp-skupaj { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.cmp-skupaj .cmp-oder { border-bottom: 0; }
+.cmp-oder .cmp-pike { position: absolute; top: 6px; right: 8px; }
+.cmp-oder.ozko .cmp-napis { padding: 3px 2px 4px; }
+.cmp-pasica.ozka { padding: var(--r2) var(--r3) var(--r3); gap: var(--r2); border-left-width: 1px; border-left-color: var(--las); border-top: 2px solid var(--gozd); }
+.cmp-pasica.ozka h3 { font: 600 var(--v-oznaka)/1.3 var(--sans); color: var(--siva); }
+.cmp-pasica.ozka .cmp-merila { flex-wrap: nowrap; align-items: center; gap: 6px; }
+.cmp-pasica.ozka .cmp-pilula { padding: 4px 12px; white-space: nowrap; }
+.cmp-pasica.ozka #cmpPonovi { margin-left: auto; width: var(--tarca); flex: none; }
+.cmp-pasica.ozka .cmp-poved { font-size: var(--v-mala); line-height: 1.3; }
+.cmp-pasica.ozka .cmp-anim { position: relative; gap: var(--r1); }
+.cmp-pasica.ozka canvas { height: 104px; }
+.cmp-pasica.ozka canvas.krog { height: 128px; }
+.cmp-pasica.ozka canvas.nizko { height: 60px; }
+.cmp-pasica.ozka .cmp-dih-vrsta { grid-template-columns: 6.9em minmax(0, 1fr) auto; gap: 6px; }
+.cmp-pasica.ozka .cmp-dih-ime { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmp-pasica.ozka .cmp-dih-cas { min-width: 3.8em; }
+.cmp-dih-naslov .cmp-clovek { align-self: flex-start; }
+.cmp-pasica.ozka .cmp-stevec { position: absolute; top: 0; left: 0; padding: 0 6px 2px 0; background: rgba(255, 255, 255, .82); font-size: var(--v-oznaka); }
+.cmp-pasica.ozka .cmp-stevec b { font-size: 1.375rem; }
+/* merilo Kisik: trak 12 mesecev dihanja enega človeka */
+.cmp-dih { display: grid; gap: 4px; }
+.cmp-dih[hidden] { display: none; }
+.cmp-dih-naslov { display: flex; align-items: center; gap: 6px; margin: 0; font-size: var(--v-oznaka); color: var(--siva); line-height: 1.25; }
+.cmp-dih-naslov .cmp-clovek { width: 8px; height: 20px; flex: none; fill: var(--crnilo); }
+.cmp-dih-vrsta { display: grid; grid-template-columns: minmax(5.5em, 7.5em) minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: var(--v-drobna); }
+.cmp-dih-ime { font-weight: 600; line-height: 1.2; }
+.cmp-dih-trak { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; height: 12px; }
+.cmp-dih-trak i { background: linear-gradient(to right, var(--gozd) var(--d), var(--las) var(--d)); border-radius: 1px; }
+.cmp-dih-vrsta.s-b .cmp-dih-trak i { background: linear-gradient(to right, var(--hrast) var(--d), var(--las) var(--d)); }
+.cmp-dih-vrsta.s-c .cmp-dih-trak i { background: linear-gradient(to right, var(--cmp-c) var(--d), var(--las) var(--d)); }
+.cmp-dih-vrsta.s-d .cmp-dih-trak i { background: linear-gradient(to right, var(--cmp-d) var(--d), var(--las) var(--d)); }
+.cmp-dih-naslov .cmp-avto { width: 26px; height: 13px; flex: none; fill: var(--crnilo); }
+.cmp-dih-cesta { height: 12px; border-bottom: 2px dashed var(--las); }
+.cmp-dih-cesta i { display: block; height: 100%; background: var(--gozd); border-radius: 1px; }
+.cmp-dih-vrsta.s-b .cmp-dih-cesta i { background: var(--hrast); }
+.cmp-dih-vrsta.s-c .cmp-dih-cesta i { background: var(--cmp-c); }
+.cmp-dih-vrsta.s-d .cmp-dih-cesta i { background: var(--cmp-d); }
+.cmp-pasica.ozka .cmp-pilula { padding-inline: 9px; min-width: 0; }
+.cmp-pasica.ozka .cmp-merila { gap: 4px; }
+.cmp-pasica.ozka #cmpPonovi { width: 36px; }
+.cmp-dih-cas { white-space: nowrap; font-variant-numeric: tabular-nums; min-width: 4.6em; text-align: right; }
+@media (min-width: 768px) { .cmp-dih { max-width: 620px; }
+}
+.cmp-f { min-width: 32px; min-height: 32px; height: 32px; margin: -6px 0 -6px 6px; padding: 0; vertical-align: middle; font-size: 1rem; }
+body.stroka .cmp-tabela.ozka tbody th { position: relative; padding-right: 38px; }
+.cmp-tabela.ozka .cmp-f { position: absolute; right: 2px; top: 50%; margin: -16px 0 0; }
+/* telefon: zgoščena tabela, ena vrstica na količino */
+.cmp-tabela.ozka { table-layout: auto; font-variant-numeric: tabular-nums; }
+.cmp-tabela.ozka th, .cmp-tabela.ozka td { padding: 7px 0 7px 8px; vertical-align: baseline; overflow-wrap: normal; }
+.cmp-tabela.ozka tbody th { padding-left: 0; color: var(--crnilo); line-height: 1.25; }
+.cmp-tabela.ozka tbody th small { margin-left: 6px; font-size: var(--v-oznaka); color: var(--siva); white-space: nowrap; }
+.cmp-tabela.ozka td, .cmp-tabela.ozka thead th { text-align: right; white-space: nowrap; }
+.cmp-tabela.ozka thead th { white-space: normal; line-height: 1.2; font-size: var(--v-drobna); padding-bottom: 6px; }
+.cmp-tabela.ozka thead th.s-a { box-shadow: inset 0 -3px 0 var(--gozd); }
+.cmp-tabela.ozka thead th.s-b { box-shadow: inset 0 -3px 0 var(--hrast); }
+.cmp-tabela.ozka thead th.s-c { box-shadow: inset 0 -3px 0 var(--cmp-c); }
+.cmp-tabela.ozka thead th.s-d { box-shadow: inset 0 -3px 0 var(--cmp-d); }
+.cmp-tabela.ozka .cmp-krat { color: var(--gozd); font-weight: 600; min-width: 3.2em; }
+.cmp-tabela.ozka .cmp-brez { font-size: var(--v-oznaka); }
+.cmp-tabela.ozka tr.z-dodatkom > * { padding-bottom: 2px; }
+.cmp-tabela.ozka tr.cmp-dodatek td { border-top: 0; padding: 0 0 7px; text-align: left; white-space: normal; font-size: var(--v-oznaka); color: var(--siva); }
+.cmp-zavihki + .cmp-izbira { flex-wrap: nowrap; }
+.cmp-zavihki + .cmp-izbira .cmp-select { flex: 1 1 auto; }
+.cmp-zavihki + .cmp-izbira .segment { flex: none; }
+@media (prefers-reduced-motion: reduce) { .cmp-oder.ozko img.cmp-kos, .cmp-oder.ozko #cmpClovek { transition: none; } .cmp-karta { animation: none !important; }
+}
+
+/* okno ƒ primerjave: izračun po korakih in potek izdelave modela (zloženo, slike se naložijo ob odprtju) */
+.cmp-vec { border-top: 1px solid var(--las); padding-top: var(--r2); }
+.cmp-vec > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 500; color: var(--gozd); }
+.cmp-vec h4 { margin: var(--r3) 0 var(--r1); font-size: var(--v-mala); font-weight: 600; }
+.cmp-vec ol, .cmp-vec ul { margin: 0 0 var(--r2); padding-left: 1.3em; }
+.cmp-vec li { margin-bottom: 2px; }
+.cmp-vec p { margin: 0 0 var(--r1); }
+.cmp-izr-ozn { color: var(--siva); }
+.cmp-izr-kljuc { font-weight: 500; }
+.cmp-izr-opozorilo { color: var(--opeka, #a4532a); }
+.cmp-izr-drobno { color: var(--siva); font-size: var(--v-oznaka); }
+.cmp-koraki { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--r2); margin-bottom: var(--r2); }
+.cmp-koraki figure { margin: 0; background: #fff; border: 1px solid var(--las); border-radius: 6px; overflow: hidden; }
+.cmp-koraki img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: contain; background: #fff; }
+.cmp-koraki figcaption { padding: 6px 8px; font-size: var(--v-oznaka); line-height: 1.35; color: var(--siva); border-top: 1px solid var(--las); }
+.cmp-koraki figcaption b { display: block; color: var(--crnilo); font-weight: 500; }
+.cmp-koraki figure.zavrnjena { border-style: dashed; }
+.cmp-koraki figure.zavrnjena img { opacity: .7; }
+.cmp-stevilke { width: 100%; border-collapse: collapse; margin-bottom: var(--r2); font-variant-numeric: tabular-nums; }
+.cmp-stevilke th { text-align: left; font-weight: 400; color: var(--siva); padding: 3px 8px 3px 0; }
+.cmp-stevilke td { text-align: right; padding: 3px 0; }
+.cmp-stevilke tr + tr > * { border-top: 1px solid var(--las); }
+.cmp-skripta-pov { color: var(--gozd); text-decoration: underline; text-underline-offset: 2px; }
+.cmp-skripta { scroll-margin-top: 8px; }
+.cmp-vec ul { list-style: disc; }
+/* kazalnik natančnosti v primerjavi (samo Podrobno): tri črtice, polne po natančnosti */
+.cmp-nat { display: inline-flex; align-items: flex-end; gap: 2px; margin-left: 5px; vertical-align: baseline; }
+.cmp-nat i { width: 3px; background: var(--las-temna); border-radius: 1px; }
+.cmp-nat i:nth-child(1) { height: 5px; } .cmp-nat i:nth-child(2) { height: 8px; } .cmp-nat i:nth-child(3) { height: 11px; }
+.cmp-nat.n1 i:nth-child(1), .cmp-nat.n2 i:nth-child(-n+2), .cmp-nat.n3 i { background: var(--gozd); }
+.cmp-nat.n1 i:nth-child(1) { background: var(--opeka, #a4532a); }
+.cmp-orodja { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--r2); margin-top: var(--r2); }
+.cmp-nat-legenda { margin: 0; font-size: var(--v-oznaka); color: var(--siva); display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 4px; }
+.cmp-nat-legenda .cmp-nat { margin: 0 3px 0 6px; }
+.cmp-nat-legenda .cmp-nat:first-child { margin-left: 0; }
+.cmp-gumbi { display: inline-flex; flex-wrap: wrap; gap: var(--r2); margin-left: auto; }
+/* presoja poseka: list A4 za tiskanje v PDF, na zaslonu skrit */
+#tiskPresoja { display: none; }
+@media print {
+  @page { size: A4; margin: 14mm 15mm; }
+  body.tisk-presoja > *:not(#tiskPresoja) { display: none !important; }
+  body.tisk-presoja { background: #fff; padding: 0; margin: 0; }
+  body.tisk-presoja #tiskPresoja { display: block; color: #1f2d25; font: 10.5pt/1.4 "Noto Sans", system-ui, sans-serif; }
+  #tiskPresoja header { border-bottom: 1.2pt solid #1b4332; padding-bottom: 5pt; margin-bottom: 8pt; }
+  #tiskPresoja .tp-vrsta { margin: 0; font-size: 9pt; letter-spacing: .06em; text-transform: uppercase; color: #52635a; }
+  #tiskPresoja h1 { margin: 1pt 0; font: 400 21pt/1.15 Georgia, serif; }
+  #tiskPresoja h1 i { font-size: 13pt; color: #52635a; }
+  #tiskPresoja .tp-pod { margin: 0; font-size: 9pt; color: #52635a; }
+  #tiskPresoja h2 { margin: 9pt 0 3pt; font: 600 11pt/1.2 inherit; color: #1b4332; }
+  #tiskPresoja .tp-zgoraj { display: grid; grid-template-columns: 62mm 1fr; gap: 8mm; align-items: start; }
+  #tiskPresoja .tp-zgoraj h2:first-child { margin-top: 0; }
+  #tiskPresoja figure { margin: 0; }
+  #tiskPresoja figure img { display: block; width: 100%; max-height: 92mm; object-fit: contain; }
+  #tiskPresoja figcaption { font-size: 8pt; color: #52635a; text-align: center; }
+  #tiskPresoja table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  #tiskPresoja th, #tiskPresoja td { padding: 3pt 0; border-bottom: .5pt solid #d6e0d3; text-align: left; font-weight: 400; vertical-align: baseline; }
+  #tiskPresoja td { text-align: right; font-weight: 600; white-space: nowrap; }
+  #tiskPresoja td small { font-weight: 400; color: #52635a; }
+  #tiskPresoja .tp-koliko thead th { font-weight: 600; border-bottom: 1pt solid #1b4332; }
+  #tiskPresoja .tp-koliko thead th + th { text-align: right; }
+  #tiskPresoja .tp-koliko thead small { display: block; font-weight: 400; font-size: 8pt; color: #52635a; }
+  #tiskPresoja .tp-koliko td { font-size: 13pt; }
+  #tiskPresoja .tp-opomba { margin: 4pt 0 0; font-size: 9pt; color: #3d4b43; }
+  #tiskPresoja footer { margin-top: 10pt; padding-top: 5pt; border-top: .5pt solid #1b4332; font-size: 8pt; color: #52635a; }
+  #tiskPresoja footer p { margin: 0 0 3pt; }
+}
+body.stroka .cmp-pasica.ozka:not(.odprta) .cmp-anim { display: none; }
+body.stroka .cmp-pasica.ozka:not(.odprta) #cmpPonovi { visibility: hidden; }
+.cmp-anim-gumb { justify-self: start; }
+body:not(.stroka) .cmp-anim-gumb { display: none; }

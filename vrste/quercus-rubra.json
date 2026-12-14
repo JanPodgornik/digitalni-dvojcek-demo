@@ -1,0 +1,108 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "quercus-rubra",
+ "scientificName": "Quercus rubra L.",
+ "vernacularName": {
+  "sl": "rdeči hrast"
+ },
+ "genus": "Quercus",
+ "public": {
+  "kdo_zivi": "V razpokah lubja, duplih in odmrlih vejah živijo žuželke, pajki, glive, lišaji in ptice duplarji. Katera bivališča (mikrohabitate) ima prav to drevo, bomo še popisali na terenu.",
+  "kaj_nam_da": "Krošnja daje senco, z izhlapevanjem vode iz listov hladi okolico in zadrži del dežja. V lesu hrani ogljik: za to drevo ga prikazujemo le kot okviren razpon z oznako »ocena«.",
+  "domaca_tujerodna": "Rdeči hrast izvira iz Severne Amerike. Pri nas ga sadimo v parkih zaradi rdeče jesenske barve. Ponekod se sam širi v gozd, zato ga v gozdove ne sadimo več. Status invazivnosti v Sloveniji še ni določen.",
+  "kaj_lahko": "Ne trgaj lubja in ne zarezuj v deblo. Ne hodi, ne kolesari in ne parkiraj po koreninah pod krošnjo. Odmrli les in dupla, kjer niso nevarni, pusti živalim."
+ },
+ "native": {
+  "status": "tujerodna",
+  "origin": "Severna Amerika",
+  "note": "GIS in Maribor: status invazivnosti v Sloveniji še ni določen, vrsta se ponekod (zlasti na Koroškem) močno pomlajuje, v gozdove se ne sadi več; Češka, Poljska in Litva jo obravnavajo kot invazivno. V strokovnem predlogu prednostnih invazivnih tujerodnih rastlinskih vrst (gov.si) je na 20. mestu s 23 točkami (predlog, ne predpis). Na oranžnem seznamu predloga LIFE OrnamentalIAS (preveri pred uporabo).",
+  "sources": [
+   "GIS",
+   "GOV",
+   "C"
+  ]
+ },
+ "expert": {
+  "pollinators": {
+   "value": null,
+   "reliability": "ni podatka",
+   "note": "ni podatka v preverjenem zapisu baze (R2 zajema 23 vrst jedrnega nabora)",
+   "sources": []
+  },
+  "birds": {
+   "value": null,
+   "reliability": "ni podatka",
+   "note": "ni podatka v preverjenem zapisu baze (R2 zajema 23 vrst jedrnega nabora)",
+   "sources": []
+  },
+  "allergenicity": {
+   "value": null,
+   "reliability": "ni podatka",
+   "note": "ni podatka v preverjenem zapisu baze (R2 zajema 23 vrst jedrnega nabora)",
+   "sources": []
+  },
+  "uk_insects": {
+   "value": null,
+   "note": "Kennedy & Southwood (1984) za domače hrastove vrste v Britaniji navajata 423 vrst žuželk in pršic na listih; za tujerodni rdeči hrast tega števila ne smemo prenesti.",
+   "place": "Britanija",
+   "sources": [
+    "KS"
+   ]
+  },
+  "uk_lichens": {
+   "value": null,
+   "note": "303 vrste epifitskih lišajev velja za domače hrastove vrste v Britaniji, ne za rdeči hrast.",
+   "place": "Britanija",
+   "sources": [
+    "KS"
+   ]
+  },
+  "other": [
+   {
+    "text": "Na Poljskem so v želodih rdečega hrasta našli manj kot 0,4 % ličink rilčkarjev rodu Curculio; metulja Cydia splendana in C. fagiglandana se razvijata v želodih obeh hrastov. To je ena skupina žuželk, ne vsa favna.",
+    "sources": [
+     "BI17"
+    ]
+   }
+  ],
+  "microhabitats": "Popis drevesnih mikrohabitatov po tipologiji Larrieu idr. 2018 (7 oblik, 15 skupin, 47 tipov; terenski vodnik Bütler idr. 2024) za to drevo še ni narejen; polje habitat.microhabitats je prazno."
+ },
+ "updated": "2026-12-11",
+ "sources": [
+  {
+   "id": "BI17",
+   "title": "Biological Invasions 2017: ličinke v želodih rdečega in domačega hrasta (Poljska)",
+   "url": "https://link.springer.com/10.1007/s10530-017-1452-y",
+   "accessed": "2026-12-11"
+  },
+  {
+   "id": "C",
+   "title": "Digitalni dvojček drevesa, del C: katalog, kartice, biodiverziteta (baza znanje, raziskava 2026-12-11)",
+   "url": null,
+   "accessed": "2026-12-11"
+  },
+  {
+   "id": "GIS",
+   "title": "Marinšek, Bobič Červek: Rdeči hrast (Gozdarski inštitut Slovenije in Skupna občinska uprava Maribor, brez datuma)",
+   "url": "https://okolje.maribor.si/data/user_upload/okolje/Rdeci_hrast.pdf",
+   "accessed": "2026-12-11"
+  },
+  {
+   "id": "GOV",
+   "title": "Strokovni predlog prednostnih invazivnih tujerodnih rastlinskih vrst (gov.si, predlog, ne predpis)",
+   "url": "https://gov.si/assets/ministrstva/MNVP/Dokumenti/Narava/Invazivne-vrste/Strokovni_predlog_prednostnih_invazivnih_tujerodnih_rastlinskih_vrst.PDF",
+   "accessed": "2026-12-11"
+  },
+  {
+   "id": "KS",
+   "title": "Alexander, Butler, Green: The value of tree and shrub species to wildlife, ARB Magazine 190 (povzema Kennedy & Southwood 1984)",
+   "url": "https://www.trees.org.uk/Help-and-Advice/News/The-value-of-tree-and-shrub-species-to-wildlife",
+   "accessed": "2026-12-11"
+  }
+ ],
+ "disclaimer": "Britanska števila veljajo za Britanijo, ne za Slovenijo. Vrednosti brez vira so prazne. Ogljik je groba ocena (razpon), ne meritev.",
+ "zivljenje": {
+  "o_vrsti": "Rdeči hrast izvira iz vzhodnega dela Severne Amerike. V Evropi ga sadijo od konca 17. stoletja, pri nas je prisoten vsaj od leta 1964. Prepoznamo ga po velikih listih z ostrimi konicami krp, ki jeseni pordečijo. Lubje dolgo ostane gladko in sivo. Želod dozori šele v drugem letu. Raste hitreje kot naši hrasti. Ponekod se sam širi v gozd, zato ga v gozdove ne sadimo več.",
+  "na_drevesu": "Domače žuželke ga izkoriščajo manj kot naše hraste. V Evropi na njem živi okoli 60 vrst metuljev, šišk na listih niso našli. V želodu se razvijajo gosenice dveh vrst zavijačev, želodovih rilčkarjev skoraj ni."
+ }
+}

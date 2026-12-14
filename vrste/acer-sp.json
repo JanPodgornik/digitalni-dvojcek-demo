@@ -1,0 +1,127 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "acer-sp",
+ "scientificName": "Acer platanoides L.",
+ "vernacularName": {
+  "sl": "ostrolistni javor"
+ },
+ "genus": "Acer",
+ "public": {
+  "kdo_zivi": "V razpokah lubja, duplih in odmrlih vejah živijo žuželke, pajki, glive, lišaji in ptice duplarji. Katera bivališča (mikrohabitate) ima prav to drevo, bomo še popisali na terenu.",
+  "kaj_nam_da": "Krošnja daje senco, z izhlapevanjem vode iz listov hladi okolico in zadrži del dežja. V lesu hrani ogljik: za to drevo ga prikazujemo le kot okviren razpon z oznako »ocena«.",
+  "domaca_tujerodna": "Vrsta tega javorja še ni določena. V Sloveniji rastejo domači javorji, na primer gorski in ostrolistni javor ter maklen, v parkih pa tudi tujerodni. Določitev bomo dopolnili.",
+  "kaj_lahko": "Ne trgaj lubja in ne zarezuj v deblo. Ne hodi, ne kolesari in ne parkiraj po koreninah pod krošnjo. Odmrli les in dupla, kjer niso nevarni, pusti živalim."
+ },
+ "native": {
+  "status": "ni določeno",
+  "origin": null,
+  "note": "Vrsta drevesa ni določena; vrednosti spodaj so razpon za javorje v zapisu R2.",
+  "sources": []
+ },
+ "expert": {
+  "pollinators": {
+   "value": "srednja do visoka",
+   "reliability": "nizka",
+   "taxon": "Acer campestre, A. platanoides, A. tataricum",
+   "note": "R2: maklen visoka (JRC), ostrolistni srednja (NC State), tatarski srednja; vrsta drevesa ni določena.",
+   "sources": [
+    "R2",
+    "JRC_AC",
+    "NCSU_AP"
+   ]
+  },
+  "birds": {
+   "value": "srednja",
+   "reliability": "nizka",
+   "taxon": "Acer campestre, A. platanoides, A. tataricum",
+   "note": "R2: pri vseh treh javorjih srednja (zanesljivost nizka).",
+   "sources": [
+    "R2",
+    "UF_AP"
+   ]
+  },
+  "allergenicity": {
+   "value": "srednja",
+   "reliability": "nizka",
+   "taxon": "Acer campestre, A. platanoides",
+   "note": "R2: maklen srednja (Cariñanos 2019), ostrolistni srednja (viri se razhajajo).",
+   "sources": [
+    "R2",
+    "CAR19",
+    "SR21"
+   ]
+  },
+  "uk_insects": {
+   "value": null,
+   "note": "ni v povzetku vira",
+   "sources": []
+  },
+  "uk_lichens": {
+   "value": 170,
+   "unit": "vrst epifitskih lišajev (gorski javor)",
+   "place": "v Britaniji (Kennedy & Southwood 1984)",
+   "note": "Število velja za gorski javor; vrsta tega drevesa ni določena.",
+   "sources": [
+    "KS"
+   ]
+  },
+  "other": [],
+  "microhabitats": "Popis drevesnih mikrohabitatov po tipologiji Larrieu idr. 2018 (7 oblik, 15 skupin, 47 tipov; terenski vodnik Bütler idr. 2024) za to drevo še ni narejen; polje habitat.microhabitats je prazno."
+ },
+ "updated": "2026-12-11",
+ "sources": [
+  {
+   "id": "C",
+   "title": "Digitalni dvojček drevesa, del C: katalog, kartice, biodiverziteta (baza znanje, raziskava 2026-12-11)",
+   "url": null,
+   "accessed": "2026-12-11"
+  },
+  {
+   "id": "CAR19",
+   "title": "Cariñanos idr. 2019, IJERPH 16: 1357",
+   "url": "https://www.research.unipd.it/retrieve/e14fb26b-cd3d-3de1-e053-1705fe0ac030/ijerph-16-01357.pdf",
+   "accessed": "2026-11-27"
+  },
+  {
+   "id": "JRC_AC",
+   "title": "European Atlas of Forest Tree Species: Acer campestre",
+   "url": "https://forest.jrc.ec.europa.eu/media/atlas/Acer_campestre.pdf",
+   "accessed": "2026-11-27"
+  },
+  {
+   "id": "KS",
+   "title": "Alexander, Butler, Green: The value of tree and shrub species to wildlife, ARB Magazine 190 (povzema Kennedy & Southwood 1984)",
+   "url": "https://www.trees.org.uk/Help-and-Advice/News/The-value-of-tree-and-shrub-species-to-wildlife",
+   "accessed": "2026-12-11"
+  },
+  {
+   "id": "NCSU_AP",
+   "title": "NC State Extension Plant Toolbox: Acer platanoides",
+   "url": "https://plants.ces.ncsu.edu/plants/acer-platanoides/",
+   "accessed": "2026-11-27"
+  },
+  {
+   "id": "R2",
+   "title": "Lastnosti 23 drevesnih vrst za vodič drevorez.si (baza znanje, raziskava 2026-11-27)",
+   "url": null,
+   "accessed": "2026-12-11"
+  },
+  {
+   "id": "SR21",
+   "title": "Scientific Reports 2021: Strong variations in urban allergenicity riskscapes",
+   "url": "https://link.springer.com/10.1038/s41598-021-89353-7",
+   "accessed": "2026-11-27"
+  },
+  {
+   "id": "UF_AP",
+   "title": "UF IFAS: Acer platanoides, Norway Maple",
+   "url": "https://ask.ifas.ufl.edu/publication/ST028",
+   "accessed": "2026-11-27"
+  }
+ ],
+ "disclaimer": "Britanska števila veljajo za Britanijo, ne za Slovenijo. Vrednosti brez vira so prazne. Ogljik je groba ocena (razpon), ne meritev.",
+ "zivljenje": {
+  "o_vrsti": "Ostrolistni javor je domače drevo. Zraste do 30 m in lahko živi več kot 200 let. Listi imajo pet krp z ostrimi konicami. Rumenozeleni cvetovi se odprejo spomladi pred listi. Krila plodov so razprta skoraj v ravni črti. Jeseni listje porumeni. Ker hitro raste, ga pogosto sadimo v parke in drevorede.",
+  "na_drevesu": "Zgodnji cvetovi so hrana za čebele, ko je drugega cvetja še malo. V Nemčiji se z javorji hrani okoli 210 vrst žuželk in pršic. Krilata semena jedo ptice."
+ }
+}

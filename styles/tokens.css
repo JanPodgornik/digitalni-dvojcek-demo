@@ -1,0 +1,73 @@
+/* Digitalni dvojček parka GIS · oblikovni žetoni.
+   Edini vir barv, pisav, razmikov, robov, plasti in prelomov. layout.css in components.css uporabljata samo te spremenljivke.
+   Prelomi (v @media jih CSS ne more brati iz spremenljivk, zato so tu zapisani kot dogovor):
+     telefon      do 639 px
+     tablica      640 do 1023 px   (postavitev telefona, več zraka)
+     namizje      od 1024 px       (studio 52 % / 48 % + uredniška mreža); ista meja je v js/util.js (NAMIZJE) */
+
+:root {
+  /* barve: botanična monografija */
+  --papir: #F6F4EE;          /* topel arhivski papir, ozadje strani */
+  --tabla: #FFFFFF;          /* galerijska bela pod risbo */
+  --las: #E2DFD6;            /* lasni rob in ločilne črte */
+  --las-temna: #CFCBBF;      /* rob kontrol (3 : 1 na papirju ni cilj, kontrola ima besedilo) */
+  --crnilo: #171D1A;         /* botanično črnilo, besedilo */
+  --siva: #5E6660;           /* pomožno besedilo, 5,6 : 1 na papirju */
+  --gozd: #1E4D3B;           /* aktivna stanja, povezave, glavni gumb */
+  --gozd-temna: #163A2C;
+  --gozd-srednja: #A9C6B8;   /* infografika: znak do zgornje meje ocene */
+  --gozd-svetla: #E7EFEA;    /* podlaga aktivnega stanja */
+  --hrast: #7D522D;          /* uredniške oznake in opozorila */
+  --hrast-svetla: #F3EBE0;
+  --meritev: #A63A2B;        /* ročaj X-Ray, merilne črte in točke */
+  --fokus: #7D522D;
+  --steklo: rgba(246, 244, 238, .78);   /* HUD v celozaslonskem 3D */
+
+  /* pisave: brez zunanjih datotek */
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* velikosti v rem (rastejo z nastavitvijo brskalnika) */
+  --v-telo: 1.0625rem;       /* 17 px na telefonu */
+  --v-mala: .9375rem;        /* 15 px */
+  --v-drobna: .875rem;       /* 14 px, najmanjše tekoče besedilo */
+  --v-oznaka: .8125rem;      /* 13 px, samo tehnične oznake (merilo, SHA) */
+  --v-h1: 1.0625rem;
+  --v-h2: 1.375rem;
+  --v-ime: 1.75rem;
+  --v-stevilka: 1.75rem;
+  --vrstica: 1.5;
+  --vrstica-naslov: 1.2;
+  --mera: 65ch;              /* največja dolžina vrstice */
+
+  /* razmiki */
+  --r1: 4px; --r2: 8px; --r3: 12px; --r4: 16px; --r5: 24px; --r6: 32px; --r7: 48px;
+  --rob-strani: 12px;
+
+  /* robovi */
+  --zaob-tabla: 2px;
+  --zaob: 6px;
+  --zaob-segment: 8px;
+  --tarca: 44px;             /* najmanjša tarča dotika (WCAG 2.2) */
+
+  /* plasti */
+  --z-oder: 2;
+  --z-oznake: 4;
+  --z-glava: 20;
+  --z-celozaslon: 60;
+  --z-lupa: 70;
+
+  /* gibanje */
+  --hitro: .16s;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --v-telo: 1rem;
+    --v-ime: 2.125rem;
+    --v-h2: 1.5rem;
+    --v-stevilka: 2rem;
+    --rob-strani: 32px;
+  }
+}

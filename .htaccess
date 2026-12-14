@@ -1,0 +1,45 @@
+# Digitalni dvojček drevesa · Neoserv / LiteSpeed (združljivo z Apache .htaccess). Preveri pred uporabo.
+Options -Indexes
+AddDefaultCharset utf-8
+AddType text/javascript .js .mjs
+AddType application/json .json
+AddType text/css .css
+AddType image/webp .webp
+AddType image/svg+xml .svg
+AddType application/pdf .pdf
+
+# .laz / .copc.laz: že stisnjena -> brez Content-Encoding, z Range (206). Potrjeno na test.drevorez.si (dvojček-preizkus).
+AddType application/vnd.laszip .laz
+<FilesMatch "\.laz$">
+  SetEnv no-gzip 1
+  SetEnv no-brotli 1
+  Header unset Content-Encoding
+  Header set Accept-Ranges bytes
+  Header set Content-Disposition "attachment"
+</FilesMatch>
+
+# Spletni oblaki DDT1 (cel prenos, brez Range):
+# 1) .bin.gz je pre-stisnjen (gzip -9). Streže se KOT JE, brez Content-Encoding; razširi ga brskalnik (DecompressionStream).
+#    viewer3d.js preveri magično število 1f 8b, zato deluje tudi, če strežnik vseeno doda Content-Encoding: gzip.
+RemoveEncoding .gz
+<FilesMatch "\.bin\.gz$">
+  ForceType application/octet-stream
+  SetEnv no-gzip 1
+  SetEnv no-brotli 1
+  Header unset Content-Encoding
+</FilesMatch>
+# 2) Rezerva .bin (brskalnik brez DecompressionStream): strežnik naj ga stisne sproti.
+AddType application/x-ddt1 .bin
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE application/x-ddt1 application/json text/javascript text/html text/css image/svg+xml
+</IfModule>
+
+# Predpomnjenje: imena datotek niso razpršena, zato brskalnik vsako datoteko strani ob obisku preveri (no-cache = shrani,
+# a vprašaj strežnik; nespremenjena vrne 304 brez vsebine). S tem po objavi nikoli ne ostane stara slika, JS ali CSS (13. 12. 2026).
+<FilesMatch "\.(json|html|js|css|webp|svg|bin|gz)$">
+  Header set Cache-Control "no-cache"
+</FilesMatch>
+# veliki prenosi (PNG 1:100, PDF A3) 1 dan
+<FilesMatch "\.(png|pdf)$">
+  Header set Cache-Control "public, max-age=86400"
+</FilesMatch>

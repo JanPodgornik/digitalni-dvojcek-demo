@@ -1,0 +1,77 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "betula-pendula",
+ "scientificName": "Betula pendula Roth",
+ "vernacularName": {
+  "sl": "navadna breza"
+ },
+ "genus": "Betula",
+ "public": {
+  "kdo_zivi": "V razpokah lubja, duplih in odmrlih vejah živijo žuželke, pajki, glive, lišaji in ptice duplarji. Katera bivališča (mikrohabitate) ima prav to drevo, bomo še popisali na terenu.",
+  "kaj_nam_da": "Krošnja daje senco, z izhlapevanjem vode iz listov hladi okolico in zadrži del dežja. V lesu hrani ogljik: za to drevo ga prikazujemo le kot okviren razpon z oznako »ocena«.",
+  "domaca_tujerodna": "Navadna breza je domača evropska drevesna vrsta. Je pionirka: med prvimi naseli odprta, sončna mesta. Prepoznaš jo po belem lubju s temnimi razpokami in povešenih vejicah.",
+  "kaj_lahko": "Ne trgaj lubja in ne zarezuj v deblo. Ne hodi, ne kolesari in ne parkiraj po koreninah pod krošnjo. Odmrli les in dupla, kjer niso nevarni, pusti živalim."
+ },
+ "native": {
+  "status": "domača",
+  "origin": "Evropa",
+  "note": "Domorodnost je splošno botanično znanje; v bazi znanje ni posebnega zapisa z virom (preveri pred uporabo).",
+  "sources": []
+ },
+ "expert": {
+  "pollinators": {
+   "value": null,
+   "reliability": "ni podatka",
+   "note": "ni podatka v preverjenem zapisu baze (R2 zajema 23 vrst jedrnega nabora)",
+   "sources": []
+  },
+  "birds": {
+   "value": null,
+   "reliability": "ni podatka",
+   "note": "ni podatka v preverjenem zapisu baze (R2 zajema 23 vrst jedrnega nabora)",
+   "sources": []
+  },
+  "allergenicity": {
+   "value": null,
+   "reliability": "ni podatka",
+   "note": "ni podatka v preverjenem zapisu baze (R2 zajema 23 vrst jedrnega nabora)",
+   "sources": []
+  },
+  "uk_insects": {
+   "value": 334,
+   "unit": "vrst žuželk in pršic na listih",
+   "place": "v Britaniji (Kennedy & Southwood 1984)",
+   "note": "Število zajema vrste, vezane na rod, polifage podcenjuje; ni habitatna vrednost in ne velja za Slovenijo.",
+   "sources": [
+    "KS"
+   ]
+  },
+  "uk_lichens": {
+   "value": null,
+   "note": "ni v povzetku vira",
+   "sources": []
+  },
+  "other": [],
+  "microhabitats": "Popis drevesnih mikrohabitatov po tipologiji Larrieu idr. 2018 (7 oblik, 15 skupin, 47 tipov; terenski vodnik Bütler idr. 2024) za to drevo še ni narejen; polje habitat.microhabitats je prazno."
+ },
+ "updated": "2026-12-11",
+ "sources": [
+  {
+   "id": "C",
+   "title": "Digitalni dvojček drevesa, del C: katalog, kartice, biodiverziteta (baza znanje, raziskava 2026-12-11)",
+   "url": null,
+   "accessed": "2026-12-11"
+  },
+  {
+   "id": "KS",
+   "title": "Alexander, Butler, Green: The value of tree and shrub species to wildlife, ARB Magazine 190 (povzema Kennedy & Southwood 1984)",
+   "url": "https://www.trees.org.uk/Help-and-Advice/News/The-value-of-tree-and-shrub-species-to-wildlife",
+   "accessed": "2026-12-11"
+  }
+ ],
+ "disclaimer": "Britanska števila veljajo za Britanijo, ne za Slovenijo. Vrednosti brez vira so prazne. Ogljik je groba ocena (razpon), ne meritev.",
+ "zivljenje": {
+  "o_vrsti": "Breza je domače drevo in med prvimi naseli jase in opuščena zemljišča. Zraste do 25 m in živi okoli 100 let, kar je za drevo malo. Prepoznamo jo po beli skorji, ki se lušči v trakovih, in po povešenih vejicah. Spodaj na starem deblu je skorja črna in razpokana. Cveti marca in aprila. Njen cvetni prah močno draži alergike.",
+  "na_drevesu": "Breza je med drevesi, ki hranijo največ žuželk. V Nemčiji se z njo hrani okoli 500 vrst žuželk in pršic. Njena semena jé več kot 30 vrst ptic."
+ }
+}

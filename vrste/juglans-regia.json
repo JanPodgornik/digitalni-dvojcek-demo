@@ -1,0 +1,67 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "juglans-regia",
+ "scientificName": "Juglans regia L.",
+ "vernacularName": {
+  "sl": "navadni oreh"
+ },
+ "genus": "Juglans",
+ "public": {
+  "kdo_zivi": "V razpokah lubja, duplih in odmrlih vejah živijo žuželke, pajki, glive, lišaji in ptice duplarji. Katera bivališča (mikrohabitate) ima prav to drevo, bomo še popisali na terenu.",
+  "kaj_nam_da": "Oreh daje užitne plodove in gosto senco. Krošnja hladi okolico. Ogljik v lesu prikazujemo le kot okviren razpon z oznako »ocena«.",
+  "domaca_tujerodna": "Navadni oreh pri nas gojimo že zelo dolgo, ob hišah, na kmetijah in v parkih. Natančen status domorodnosti v Sloveniji bomo dopolnili z virom.",
+  "kaj_lahko": "Ne trgaj lubja in ne zarezuj v deblo. Ne hodi, ne kolesari in ne parkiraj po koreninah pod krošnjo. Odmrli les in dupla, kjer niso nevarni, pusti živalim."
+ },
+ "native": {
+  "status": "ni preverjeno",
+  "origin": null,
+  "note": "Status domorodnosti v bazi znanje ni zapisan z virom; ne navajamo ga, dokler ga ne preverimo.",
+  "sources": []
+ },
+ "expert": {
+  "pollinators": {
+   "value": null,
+   "reliability": "ni podatka",
+   "note": "ni podatka v preverjenem zapisu baze (R2 zajema 23 vrst jedrnega nabora)",
+   "sources": []
+  },
+  "birds": {
+   "value": null,
+   "reliability": "ni podatka",
+   "note": "ni podatka v preverjenem zapisu baze (R2 zajema 23 vrst jedrnega nabora)",
+   "sources": []
+  },
+  "allergenicity": {
+   "value": null,
+   "reliability": "ni podatka",
+   "note": "ni podatka v preverjenem zapisu baze (R2 zajema 23 vrst jedrnega nabora)",
+   "sources": []
+  },
+  "uk_insects": {
+   "value": null,
+   "note": "ni v povzetku vira",
+   "sources": []
+  },
+  "uk_lichens": {
+   "value": null,
+   "note": "ni v povzetku vira",
+   "sources": []
+  },
+  "other": [],
+  "microhabitats": "Popis drevesnih mikrohabitatov po tipologiji Larrieu idr. 2018 (7 oblik, 15 skupin, 47 tipov; terenski vodnik Bütler idr. 2024) za to drevo še ni narejen; polje habitat.microhabitats je prazno."
+ },
+ "updated": "2026-12-11",
+ "sources": [
+  {
+   "id": "C",
+   "title": "Digitalni dvojček drevesa, del C: katalog, kartice, biodiverziteta (baza znanje, raziskava 2026-12-11)",
+   "url": null,
+   "accessed": "2026-12-11"
+  }
+ ],
+ "disclaimer": "Britanska števila veljajo za Britanijo, ne za Slovenijo. Vrednosti brez vira so prazne. Ogljik je groba ocena (razpon), ne meritev.",
+ "zivljenje": {
+  "o_vrsti": "Natančna domovina oreha ni znana, ljudje ga gojijo že tisočletja. Zraste 25 do 35 m in živi 100 do 200 let. Listi so sestavljeni iz več lističev in ob mečkanju močno dišijo. Olista pozno, mladi listi so rdečerjavi. Oprašuje ga veter. Les je trden in za furnir zelo cenjen.",
+  "na_drevesu": "Snovi v listih ga varujejo, zato na njem živi malo žuželk. V Nemčiji ne poznajo hroščev ali gosenic, ki bi jedli njegove liste. Orehe jedo veverice in miši, ki jih tudi raznašajo."
+ }
+}

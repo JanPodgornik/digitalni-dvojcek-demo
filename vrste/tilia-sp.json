@@ -1,0 +1,113 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "tilia-sp",
+ "scientificName": "Tilia cordata Mill.",
+ "vernacularName": {
+  "sl": "lipovec"
+ },
+ "genus": "Tilia",
+ "public": {
+  "kdo_zivi": "V razpokah lubja, duplih in odmrlih vejah živijo žuželke, pajki, glive, lišaji in ptice duplarji. Katera bivališča (mikrohabitate) ima prav to drevo, bomo še popisali na terenu.",
+  "kaj_nam_da": "Lipovi cvetovi so bogati z nektarjem in privabljajo čebele. Krošnja daje senco in hladi okolico. Ogljik v lesu prikazujemo le kot okviren razpon z oznako »ocena«.",
+  "domaca_tujerodna": "Vrsta te lipe še ni določena. Lipovec in lipa sta domači drevesi, v parkih pa rastejo tudi tujerodne lipe in križanci. Določitev bomo dopolnili.",
+  "kaj_lahko": "Ne trgaj lubja in ne zarezuj v deblo. Ne hodi, ne kolesari in ne parkiraj po koreninah pod krošnjo. Odmrli les in dupla, kjer niso nevarni, pusti živalim."
+ },
+ "native": {
+  "status": "ni določeno",
+  "origin": null,
+  "note": "Vrsta drevesa ni določena; podatki spodaj veljajo za lipovec (Tilia cordata).",
+  "sources": []
+ },
+ "expert": {
+  "pollinators": {
+   "value": "visoka",
+   "reliability": "srednja",
+   "taxon": "Tilia cordata",
+   "note": "NCSU: z nektarjem bogati cvetovi privabljajo čebele; JRC: cenjen lipov med. Velja za lipovec, vrsta drevesa ni določena.",
+   "sources": [
+    "R2",
+    "NCSU_TC"
+   ]
+  },
+  "birds": {
+   "value": "srednja",
+   "reliability": "nizka",
+   "taxon": "Tilia cordata",
+   "note": "NCSU: mehak les daje gnezdišča duplarjem; stopnja je razvrstitev iz zapisa R2.",
+   "sources": [
+    "R2",
+    "NCSU_TC"
+   ]
+  },
+  "allergenicity": {
+   "value": "nizka",
+   "reliability": "srednja",
+   "taxon": "Tilia cordata / Tilia spp.",
+   "note": "Cariñanos idr. 2019: Tilia cordata 'Low'; Cariñanos 2016: Tilia spp. nizka.",
+   "sources": [
+    "R2",
+    "CAR19",
+    "CAR16"
+   ]
+  },
+  "uk_insects": {
+   "value": null,
+   "note": "ni v povzetku vira",
+   "sources": []
+  },
+  "uk_lichens": {
+   "value": 66,
+   "unit": "vrst epifitskih lišajev",
+   "place": "v Britaniji (Kennedy & Southwood 1984)",
+   "sources": [
+    "KS"
+   ]
+  },
+  "other": [],
+  "microhabitats": "Popis drevesnih mikrohabitatov po tipologiji Larrieu idr. 2018 (7 oblik, 15 skupin, 47 tipov; terenski vodnik Bütler idr. 2024) za to drevo še ni narejen; polje habitat.microhabitats je prazno."
+ },
+ "updated": "2026-12-11",
+ "sources": [
+  {
+   "id": "C",
+   "title": "Digitalni dvojček drevesa, del C: katalog, kartice, biodiverziteta (baza znanje, raziskava 2026-12-11)",
+   "url": null,
+   "accessed": "2026-12-11"
+  },
+  {
+   "id": "CAR16",
+   "title": "Cariñanos idr. 2016, J. Environ. Qual. 45: 244-252",
+   "url": "https://botanica.ugr.es/sites/dpto/botanica/public/inline-files/2016_Carinanos_jeq.pdf",
+   "accessed": "2026-11-27"
+  },
+  {
+   "id": "CAR19",
+   "title": "Cariñanos idr. 2019, IJERPH 16: 1357",
+   "url": "https://www.research.unipd.it/retrieve/e14fb26b-cd3d-3de1-e053-1705fe0ac030/ijerph-16-01357.pdf",
+   "accessed": "2026-11-27"
+  },
+  {
+   "id": "KS",
+   "title": "Alexander, Butler, Green: The value of tree and shrub species to wildlife, ARB Magazine 190 (povzema Kennedy & Southwood 1984)",
+   "url": "https://www.trees.org.uk/Help-and-Advice/News/The-value-of-tree-and-shrub-species-to-wildlife",
+   "accessed": "2026-12-11"
+  },
+  {
+   "id": "NCSU_TC",
+   "title": "NC State Extension Plant Toolbox: Tilia cordata",
+   "url": "https://plants.ces.ncsu.edu/plants/tilia-cordata/common-name/small-leaf-lime-tree/",
+   "accessed": "2026-11-27"
+  },
+  {
+   "id": "R2",
+   "title": "Lastnosti 23 drevesnih vrst za vodič drevorez.si (baza znanje, raziskava 2026-11-27)",
+   "url": null,
+   "accessed": "2026-12-11"
+  }
+ ],
+ "disclaimer": "Britanska števila veljajo za Britanijo, ne za Slovenijo. Vrednosti brez vira so prazne. Ogljik je groba ocena (razpon), ne meritev.",
+ "zivljenje": {
+  "o_vrsti": "Lipovec je domače drevo in raste po vsej Sloveniji, v gozdu pa ga je malo. Zraste do 30 m in lahko živi več sto let. Prepoznamo ga po srčastih listih, ki imajo na spodnji strani v kotih žil rjave šope dlačic. Lipa je stala sredi vasi in pod njo so se ljudje zbirali. Ob osamosvajanju je lipov list postal simbol slovenstva. Iz mehkega lipovega lesa rezbarijo.",
+  "na_drevesu": "Lipovo cvetje je odlična paša za čebele. Na lipah v srednji Evropi živi 71 vrst večjih metuljev. V duplih starih lip najdejo zavetje netopirji, polhi in ptice duplarice."
+ }
+}

@@ -1,0 +1,20 @@
+# Podatki se nikoli ne objavijo v tem repozitoriju
+drevesa/
+oblak/
+risbe/
+podatki/ekonomika.json
+podatki/kdo-zivi/
+media/
+*.laz
+*.las
+*.copc.laz
+*.bin
+*.bin.gz
+*.csv
+*.ply
+*.zip
+*.pdf
+*.png
+*.jpg
+*.webp
+.env*
