@@ -69,7 +69,7 @@ function oknoStatike(k, d, gumb) {
 const nadomD = (e) => { const dr = st.drevo, k = e.economics;
   return k?.basal_area_cm2 ? nadomestitev({ d: premer(k.basal_area_cm2), rodIme: rod(dr?.taxon?.scientificName), visina: dr?.metrics?.height_m?.value, agbKg: e.aboveground_biomass_kg }) : null; };
 const tisocice = (x) => Math.round(x / 1000) * 1000;
-// letne storitve brez meteorne vode (Jan, 12. 12. 2026): čistejši zrak + letna vezava CO₂, od tržne cene do družbenega stroška
+// letne storitve brez meteorne vode: čistejši zrak + letna vezava CO₂, od tržne cene do družbenega stroška
 export const storitveBrezVode = (k, e) => storitve(e);
 function vrsticeEko(e) {
   const k = e?.economics;
@@ -80,7 +80,7 @@ function vrsticeEko(e) {
   vr('e_zrak', 'Čistejši zrak', `${nf(okroglo(sredina(zrak(e))), 0)} € na leto`, eur(zrak(e)), LIST.eko.zrak);
   vr('e_banka', 'Shranjeni CO₂', `${nf(sredina(e.co2_t), 0)} t`, eur(ogljikZaloga(e)), LIST.eko.banka + (e.equation?.extrapolated ? LIST.eko.zunajEnacbe : '') + (e.inputs.dbh_estimated ? LIST.eko.dbhOcenjen : ''));
   vr('e_storitve', 'Letne storitve skupaj', `${nf(okroglo(sredina(storitve(e))), 0)} € na leto`, eur(storitve(e)), LIST.eko.storitve);
-  // vrstici, odvisni od okolice, se pokažeta samo, kadar nista nič (Jan, 13. 12. 2026); sicer ena opisna vrstica na koncu
+  // vrstici, odvisni od okolice, se pokažeta samo, kadar nista nič; sicer ena opisna vrstica na koncu
   const nicla = (a) => !a || !(a[1] > 0);
   const brezOkolice = o && nicla(o.cooling_eur_per_year) && nicla(o.stormwater_avoided_eur_per_year);
   if (o && !brezOkolice) {

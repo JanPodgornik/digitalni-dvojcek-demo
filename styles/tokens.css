@@ -1,4 +1,4 @@
-/* Digitalni dvojček parka GIS · oblikovni žetoni.
+/* Digitalni dvojček parka · oblikovni žetoni.
    Edini vir barv, pisav, razmikov, robov, plasti in prelomov. layout.css in components.css uporabljata samo te spremenljivke.
    Prelomi (v @media jih CSS ne more brati iz spremenljivk, zato so tu zapisani kot dogovor):
      telefon      do 639 px

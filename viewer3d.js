@@ -52,7 +52,7 @@ void main() {
   // uNacin: 0 = jakost odboja laserja (sivine, raztegnjen kontrast), 1 = lestvica višine, 2 = les (barva lubja, tekstura iz odboja)
   float odboj = sqrt(clamp(max(rgb.r, max(rgb.g, rgb.b)) * 4.0, 0.0, 1.0));
   float zr = zrno(floor(position * 6.0));
-  // les: temna toplo siva rjava okoli #4A3F35 (Jan, 13. 12. 2026), drobna tekstura iz odboja
+  // les: temna toplo siva rjava okoli #4A3F35, drobna tekstura iz odboja
   vec3 les = mix(vec3(0.20, 0.165, 0.135), vec3(0.40, 0.345, 0.29), clamp(0.55 * odboj + 0.15 * t + 0.30 * zr, 0.0, 1.0));
   vec3 b = uNacin > 1.5 ? les : (uNacin < 0.5 ? vec3(0.12 + 0.80 * odboj) : vis);
   vB = mix(b, uTon, uTonMoc);
@@ -106,7 +106,7 @@ export async function ustvari(zaboj, { mobilni = false, ob2D = null, obStanju = 
   const ctl = new T.OrbitControls(cam, platno);
   ctl.enableDamping = false;
   ctl.screenSpacePanning = true;
-  if (!mobilni) ctl.enableZoom = false; // namizje: kolešček šele po kliku ali s Ctrl (Jan, 13. 12. 2026: »Vrni prejšnje vedenje popravi samo napis«)
+  if (!mobilni) ctl.enableZoom = false; // namizje: kolešček šele po kliku ali s Ctrl
   const st = { drevo: null, drevoUrl: null, sloji: {}, sloj: 'raw', barva: 'z', rez: null, izgubljen: false, merim: false, tocke: [], bbox: null, bboxPrileg: null, azimut: 180, pogled: 'naris', rocno: false };
 
   // oznake meritve (HTML čez platno)

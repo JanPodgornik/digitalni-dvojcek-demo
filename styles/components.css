@@ -1,4 +1,4 @@
-/* Digitalni dvojček parka GIS · sestavni deli.
+/* Digitalni dvojček parka · sestavni deli.
    Vrstni red: osnove kontrol, glava in izbirnik, naslov drevesa, botanični oder 1:100 (merilo, X-Ray, merjenje, lupa),
    ravni kontrol, 3D (kartica, namizni pogled, celozaslonski HUD), morfometrične ploščice, biodiverziteta, prenosi, razširitvene točke. */
 
@@ -498,7 +498,7 @@ button.sha-vrstica code { color: var(--gozd); text-decoration: underline dotted;
   .pl-tabela td.v { font-size: 1.125rem; }
   .pl-tabela td.f { grid-column: 2; grid-row: 1 / span 3; align-self: center; width: auto; }
   .pl-tabela td:empty { display: none; }
-  /* zgoščena tabela mer (Jan, 13. 12. 2026): ime, vrednost in barvna pika v eni vrstici. Metoda je v oknu ƒ, razpon v drobni drugi vrstici. */
+  /* zgoščena tabela mer: ime, vrednost in barvna pika v eni vrstici. Metoda je v oknu ƒ, razpon v drobni drugi vrstici. */
   .pl-tabela tbody tr:not(.pl-skupina):not(.pl-opomba) { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0 var(--r2); padding: 2px 0; min-height: var(--tarca); }
   .pl-tabela tbody tr:not(.pl-skupina):not(.pl-opomba) th { grid-column: 1; grid-row: 1; line-height: 1.25; }
   .pl-tabela tbody tr:not(.pl-skupina):not(.pl-opomba) th::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--las-temna); }
@@ -693,7 +693,7 @@ body:not(.stroka) .kontrole3d .samo-stroka, body:not(.stroka) #gSenca.samo-strok
   .ig-mreza .ig-merilo { --v: 230px; }
 }
 .sezone > [hidden] { display: none; }
-/* namizje: slog, letni čas in orodja v eni vrstici nad risbo, kontrole 3D nad oblakom (Jan, 13. 12. 2026). Telefon ostane pod risbo, dosegljivo s palcem. */
+/* namizje: slog, letni čas in orodja v eni vrstici nad risbo, kontrole 3D nad oblakom. Telefon ostane pod risbo, dosegljivo s palcem. */
 @media (min-width: 1024px) {
   .studio-risba { display: flex; flex-wrap: wrap; align-items: center; }
   .studio-risba > * { flex: 1 1 100%; }

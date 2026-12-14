@@ -69,9 +69,9 @@ async function izberiDrevo(t, uporabnik = false) {
   const url = new URL(t.tree_file, KOREN).href;
   const drevo = await (await fetch(url)).json();
   if (moja !== zahteva) return; // medtem je bilo izbrano drugo drevo
-  // v demu ostanejo slogi Tuš, Tloris, Izrez in Botanična (Jan, 13. 12. 2026: ostali »ne dosegajo kakovosti«)
+  // v demu ostanejo slogi Tuš, Tloris, Izrez in Botanična
   drevo.drawings = drevo.drawings.filter((r) => SLOGI_V_DEMU.includes(r.style));
-  for (const r of drevo.drawings) if (r.style === 'izrez') r.style_name = 'Realistična upodobitev';   // ime sloga v demu (Jan, 13. 12. 2026), datoteke obdržijo ime izrez
+  for (const r of drevo.drawings) if (r.style === 'izrez') r.style_name = 'Realistična upodobitev';   // ime sloga v demu, datoteke obdržijo ime izrez
   st.drevo = drevo; st.drevoUrl = url; st.hi.clear(); st.vrsta = null;
   if (uporabnik) { st.slog = st.risba?.style || null; st.sezona = st.risba?.season || null; }
   st.risba = null;
@@ -113,7 +113,7 @@ function poveziDogodke() {
   poveziRocaje();
   povezi3D();
   addEventListener('keydown', (e) => {
-    // puščici levo in desno: prejšnje in naslednje drevo (Jan, 13. 12. 2026). Ne v vnosnih poljih, na drsnikih, v 3D in ob odprtem oknu.
+    // puščici levo in desno: prejšnje in naslednje drevo. Ne v vnosnih poljih, na drsnikih, v 3D in ob odprtem oknu.
     if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
       const c = e.target instanceof Element ? e.target : document.body;
       if (c.closest('input, textarea, select, [contenteditable], [role="slider"], dialog, #namizje3d, #celozaslon, .rocaj, .tm') || document.querySelector('dialog[open]') || jeOdprt3D() || st.merim) return;

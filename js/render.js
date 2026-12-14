@@ -45,7 +45,7 @@ export function izrisiUvod() {
     $('noga').textContent = NOGA;
     $('k3dOpis').textContent = KARTICA_3D;
   }
-  // na telefonu sta »O prikazu« in »O projektu« privzeto zaprta (Jan, 13. 12. 2026)
+  // na telefonu sta »O prikazu« in »O projektu« privzeto zaprta
   const telefon = matchMedia('(max-width: 639px)').matches;
   if (!projektRocno) p.open = st.nacin === 'stroka' && !telefon;
   const u = $('uvod'); if (telefon && !u.dataset.zlozen) { u.dataset.zlozen = '1'; u.open = false; }

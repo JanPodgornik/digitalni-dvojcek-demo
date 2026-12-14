@@ -84,7 +84,7 @@ function kontrole3D(box, v, namig) {
 
 // ---------------------------------------------------------------- telefon: celozaslonski pogled
 // Vzorec kot pri pregledovalnikih modelov (model-viewer, Sketchfab): platno čez ves prostor, zgoraj samo »zapri« in ime,
-// spodaj ena vrstica velikih gumbov s kratkim imenom (brez ikon, Jan 13. 12. 2026), merilna letvica namesto razmerja, enkraten namig za kretnje.
+// spodaj ena vrstica velikih gumbov s kratkim imenom (brez ikon), merilna letvica namesto razmerja, enkraten namig za kretnje.
 const BARVE = [['les', 'Barva: les'], ['z', 'Barva: višina'], ['naravno', 'Barva: odboj']];
 function kontroleMobilne(box, v) {
   box.innerHTML = '';

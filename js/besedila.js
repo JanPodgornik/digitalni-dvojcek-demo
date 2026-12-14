@@ -3,7 +3,7 @@
 // Vir: Janov pregledan dokument »Besedila za Digitalni dvojček parka« (11. 12. 2026). Dejstva o drevesih in vrstah niso tu, so v podatkih.
 
 export const NASLOV = 'Digitalni dvojček parka';
-// Na telefonu je v glavi prostor samo za kratko različico (Jan, 11. 12. 2026).
+// Na telefonu je v glavi prostor samo za kratko različico.
 export const podnaslovKratko = (n) => `${n} ${n === 1 ? 'drevo' : n === 2 ? 'drevesi' : n < 5 ? 'drevesa' : 'dreves'} · 3D MLS in 1:100`;
 export const podnaslov = (n) => `${n} ${n === 1 ? 'parkovno drevo' : n === 2 ? 'parkovni drevesi' : n < 5 ? 'parkovna drevesa' : 'parkovnih dreves'} · 3D MLS in risbe 1:100`;
 
@@ -78,9 +78,9 @@ export const EKO_BREZ = 'Ocene ni, ker prsnega premera ni mogoče izmeriti.';
 export const EKO_KISIK = 'Drevo neto sprošča kisik, dokler raste.';
 export const EKO_KW = 'To je energija izhlapevanja in ne pomeni, da se zrak toliko ohladi.';
 
-// Kisik je glavno sporočilo (Jan, 11. 12. 2026): primerjava z letno porabo enega človeka.
+// Kisik je glavno sporočilo: primerjava z letno porabo enega človeka.
 export function kisikPoved(e, nf) {
-  // kisik je glavno sporočilo kartice (Jan, 11. 12. 2026): primerjava z letno porabo enega človeka
+  // kisik je glavno sporočilo kartice: primerjava z letno porabo enega človeka
   const [k0, k1] = e.o2_person_share, mes = (x) => Math.max(1, Math.round(x * 12));
   const kisik = k1 < 1 ? `Vsako leto sprosti toliko kisika, kot ga en človek porabi za dihanje v ${mes(k0) === mes(k1) ? `${mes(k1)}` : `${mes(k0)} do ${mes(k1)}`} mesecih.`
     : k0 >= 1.5 ? `Vsako leto sprosti toliko kisika, kot ga za dihanje porabi ${nf(Math.round(k0), 0)} do ${nf(Math.round(k1), 0)} ljudi.`
@@ -89,7 +89,7 @@ export function kisikPoved(e, nf) {
 }
 
 // ---------------------------------------------------------------- infografika »Drevo v številkah«
-// Primerjalne enote. Vsaka ima vir. Jan (11. 12. 2026): ena številka (sredina razpona ocene), brez pik, veder in parkirišč.
+// Primerjalne enote. Vsaka ima vir. Ena številka (sredina razpona ocene), brez pik, veder in parkirišč.
 export const ENOTE = {
   figura_m: 1.75,             // človeška figura za merilo (dogovor, napisan ob risbi)
   kisik_clovek_kg: 307,       // letna poraba kisika enega človeka, 0,84 kg na dan (NASA 2023)
@@ -97,7 +97,7 @@ export const ENOTE = {
   avto_co2_kg_na_km: 0.1067,  // novi osebni avtomobili v EU 2024, 106,7 g CO₂ na km (Evropska agencija za okolje)
 };
 export const INFO = {
-  // vsaka kartica: ime, številka z enoto in ena kratka vrstica (Jan, 11. 12. 2026: »precej krajše«)
+  // vsaka kartica: ime, številka z enoto in ena kratka vrstica
   okoli: 'okoli',
   nad: 'nad',
   velikost: 'Višina',
@@ -108,7 +108,7 @@ export const INFO = {
   kisikLeto: 'Približno toliko, kot ga v letu porabi en človek.',
   kisikDreves: (n) => (n === 2 ? 'Za dihanje enega človeka sta potrebni 2 taki drevesi.'
     : n <= 4 ? `Za dihanje enega človeka so potrebna ${n} taka drevesa.` : `Za dihanje enega človeka je potrebnih ${n} takih dreves.`),
-  // prej kartica Korenine; del o koreninah črtan (Jan, 13. 12. 2026)
+  // prej kartica Korenine; del o koreninah črtan
   korenine: 'Krošnja',
   koreninePoved: 'Toliko tal pokrije krošnja.',
   voda: 'Voda',
@@ -118,15 +118,14 @@ export const INFO = {
   hlad: 'Hlad', hladEnota: '°C hladneje', sencaGumb: 'Senca čez dan', vrednostSkupina: 'Koliko je vredno',
   hladC: [['hladneje kot asfalt na soncu', 16], ['hladneje kot trava na soncu', 8]],
   hladPoved: 'Tla v senci krošnje so hladnejša kot na soncu.',
-  zunajEnacbe: '',   // črtano (Jan, 13. 12. 2026); pojasnilo ostane v oknu z metodo
-  dbhOcenjen: '',   // črtano iz Na kratko (Jan, 13. 12. 2026); pripis ostane v podatkovnem listu
-  opomba: '',   // črtano (Jan, 13. 12. 2026)
+  zunajEnacbe: '',   // črtano; pojasnilo ostane v oknu z metodo
+  dbhOcenjen: '',   // črtano iz Na kratko; pripis ostane v podatkovnem listu
+  opomba: '',   // črtano
   dez: 'Dež',
   dezPoved: (m3) => `Krošnja zadrži okoli tretjino poletnega dežja, na leto okoli ${m3} m³. Ob nalivu je zato manj vode na cestah in v kanalizaciji, kar občinam znižuje stroške odvodnjavanja.`,
   dezTlak: (p, eur) => (p ? `Pod krošnjo je ${p} % tlaka. Ker manj vode odteče v kanalizacijo, občina prihrani okoli ${eur} € na leto.` : ''),
   storitve: 'Letna vrednost storitev',
   storitveEnota: '€ na leto',
-  // besedilo Jan, 13. 12. 2026
   storitvePoved: (eur) => `${eur} € na leto drevo prihrani družbi: manj prašnih delcev pomeni manj bolezni dihal, ujeti ogljik pa manj podnebne škode. Senca, hlad in lepota v tem znesku niso všteti.`,
   vrednost: 'Koliko je vredno to drevo',
   vrednostPoved: (leta) => `To je cena, ki bi jo morali plačati za enako veliko drevo, če bi ga lahko kupili v drevesnici. Takega drevesa ni mogoče kupiti, saj je raslo ${leta}. Zato je to vrednost, ki jo izgubimo, ko drevo izgine.`,
@@ -148,7 +147,7 @@ export const INFO = {
 
 // Podatkovni list drevesa (pogled »Podrobno«, js/list.js)
 // Razdelka »O vrsti« in »Kdo živi na takem drevesu« (samo pogled Podrobno). Besedila o vrsti so v vrste/*.json (zivljenje).
-// Skupno besedilo velja za vsa drevesa, prvi del je viden, ostalo za »Več« (Jan, 12. 12. 2026).
+// Skupno besedilo velja za vsa drevesa, prvi del je viden, ostalo za »Več«.
 export const ZIVLJENJE = {
   oVrsti: 'O vrsti', kdoZivi: 'Kdo živi na takem drevesu', naDrevesu: 'Na takem drevesu', vec: 'Več', viri: 'Viri',
   skupnoKratko: 'Staro drevo je dom za veliko živih bitij. V krošnji se hranijo žuželke in pajki, z njimi pa ptice.',
@@ -265,7 +264,7 @@ export const LIST = {
     pravilo: 'Wiener Baumschutzgesetz § 6: za posekano drevo je treba posaditi eno nadomestno sadiko z obsegom 16 do 18 cm na vsakih začetih 15 cm obsega debla. Zakon varuje drevesa z obsegom od 40 cm naprej. Kdor ne posadi, plača nadomestno takso (Ausgleichsabgabe, § 9) 5.000 € na sadiko, kolikor znaša od novele leta 2024. Zakon meri obseg debla na višini 1 m, tu je izračunan iz prsnega premera d1,3. Okoli 30 % sadik se ne prime (Hilbert idr. 2019), zato jih posadimo več. V Sloveniji takega pravila ni.',
     prijem: (n, pos) => `V prvih 5 letih propade okoli 30 % sadik (srednja letna umrljivost 6,6 do 7 %). Zato posadimo ${n} / 0,70 sadik, zaokroženo navzgor ${pos}.`,
     fDunaj: 'število posajenih sadik × cena sadike z obsegom 16 do 18 cm (posajene in 5 let zalivane) + posek starega drevesa',
-    // skupni viri pod obema zneskoma (Jan, 12. 12. 2026)
+    // skupni viri pod obema zneskoma
     vSkupaj: ['Viri', 'Ceniki drevesnic <a href="https://www.moga.eu/si/drevesa" rel="noopener" target="_blank">MOGA</a> in <a href="https://www.urbanodrevo.si/" rel="noopener" target="_blank">Urbano drevo</a>, prebrana 12. 12. 2026 (cena na cm² preseka, povprečje). Posek: cenik <a href="https://lesjezlato.si/podiranje-dreves/" rel="noopener" target="_blank">Les je zlato, podiranje dreves</a>. <a href="https://ris.bka.gv.at/Dokumente/Landesnormen/LWI40016881/LWI40016881.pdf" rel="noopener" target="_blank">RIS, Wiener Baumschutzgesetz § 6</a> (nadomestna zasaditev in taksa). <a href="https://www.fs.usda.gov/nrs/pubs/jrnl/2019/nrs_2019_hilbert_001.pdf" rel="noopener" target="_blank">Hilbert, Roman, Koeser, Vogt in van Doorn 2019, Urban tree mortality: a literature review, Arboriculture &amp; Urban Forestry 45(5)</a> za umrljivost sadik. Sajenje: tržna cena. Odvoz lesa: cenik ljubljanskih ponudnikov. Chojnacky idr. 2014 za suho maso. Council of Tree and Landscape Appraisers, Guide for Plant Appraisal, 9. izdaja (2000) za prilagojeni presek.'],
     oVrednost: 'Modelni izračun. Z metodo CAVAT ocenimo vrednost drevesa za skupnost, ki je pri velikih drevesih višja od cene enako velikega drevesa iz drevesnice. Cena enote je iz britanskih drevesnic in za Slovenijo ni umerjena. Tečaj in cena enote veljata na dan 12. 12. 2026.',
   },

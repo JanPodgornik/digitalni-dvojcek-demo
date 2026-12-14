@@ -34,7 +34,7 @@ const slog = new Promise((konec) => { const l = document.createElement('link'); 
 const pripravljen = Promise.all([fetch(new URL('./podatki/referenca/referenca.json', KOREN).href), slog]).then(([r]) => (r.ok ? r.json() : null))
   .then((j) => { if (j && j['hrast-10let']?.media && j.sadika?.media) ref = j; }).catch(() => {});
 
-// pogled določa merilo pasice: Krošnja (senca) kaže tloris, Dež in CO₂ naris. Ročnega preklopa ni (Jan, 13. 12. 2026).
+// pogled določa merilo pasice: Krošnja (senca) kaže tloris, Dež in CO₂ naris. Ročnega preklopa ni.
 const pogledZa = (merilo) => (merilo === 'krosnja' ? 'plan' : 'elevation');
 const p = { pogled: 'plan', cilj: 'd', merilo: 'krosnja', ozko: false, enote: null, S: 0, pasovi: [], sirina: 0 };
 const mirno = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -64,7 +64,7 @@ function drugo() {
   return [...st.kat.trees].filter((t) => t !== a).sort((x, y) => y.summary.height_m - x.summary.height_m)[0];
 }
 const sred = (a) => (a ? sredina(a) : null);
-// letne storitve brez meteorne vode (Jan, 12. 12. 2026). Katalog ima samo vsoto, delež vode je m³ krat 0,80 do 1,80 €.
+// letne storitve brez meteorne vode. Katalog ima samo vsoto, delež vode je m³ krat 0,80 do 1,80 €.
 function brezVode(e) {
   const s = e?.total_annual_services_eur_per_year, v = e?.stormwater_retained_m3_per_year, c = e?.co2_per_year_kg;
   if (!s || !c) return null;
@@ -667,7 +667,7 @@ export async function izrisiPrimerjavo() {
     poveziIzbirnik();
     for (const g of box.querySelectorAll('.cmp-zavihki [data-cmp-cilj]')) g.onclick = () => nastaviCilj(g.dataset.cmpCilj, Math.sign(VLOGE.indexOf(g.dataset.cmpCilj) - VLOGE.indexOf(p.cilj)));
     for (const g of box.querySelectorAll('[data-cmp-korak]')) g.onclick = () => premakni(+g.dataset.cmpKorak);
-    // poteg deluje na vseh delih primerjave: oder, pasica nadomestitve in tabela (Jan, 13. 12. 2026)
+    // poteg deluje na vseh delih primerjave: oder, pasica nadomestitve in tabela
     for (const el of [box.querySelector('.cmp-skupaj'), $('cmpTabelaBox')]) poveziPoteg(el);
   } else {
     // klik na drevo ali njegov napis ga izbere za pasico nadomestitve

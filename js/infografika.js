@@ -1,5 +1,5 @@
 // Infografika »Drevo v številkah«: mere in ekološke funkcije za javnost.
-// Pravila prikaza (Jan, 11. 12. 2026):
+// Pravila prikaza:
 //  - ena številka na kartico, sredina razpona ocene, zaokrožena. Razpon, formule in viri so v strokovnih podatkih;
 //  - brez piktogramov enot (pike, vedra, parkirišča). Slike so samo tam, kjer kažejo obliko: merilo višine, tloris korenin, kaplje dežja;
 //  - vsaka kartica ima poved s številko, zato slika nikoli ni edini nosilec podatka.
@@ -13,7 +13,7 @@ import { INFO, ENOTE, LIST } from './besedila.js';
 export const sredina = (a) => (a[0] + a[1]) / 2;
 export const okroglo = (x) => (x >= 1000 ? Math.round(x / 100) * 100 : x >= 100 ? Math.round(x / 10) * 10 : x >= 20 ? Math.round(x / 5) * 5 : Math.round(x));
 // ocena zunaj območja enačbe biomase (premer debla nad mejo veljavnosti): bolj groba zaokrožitev, na 50
-// enako zaokroževanje kot v primerjavi (Jan, 13. 12. 2026): negotovost pri ekstrapolaciji pokaže razpon, ne grobo zaokrožena sredina
+// enako zaokroževanje kot v primerjavi: negotovost pri ekstrapolaciji pokaže razpon, ne grobo zaokrožena sredina
 export const ocena = (x) => okroglo(x);
 const stevilo = (predpona, v) => `${predpona ? `<small>${predpona}</small> ` : ''}${v}`;
 const kartica = (ime, vrednost, enota, poved, dodatek = '', razred = '') => `<figure class="ig-k ${razred}"><figcaption><span class="ig-n">${ime}</span>`
@@ -44,7 +44,7 @@ function kartice(d, e) {
     K.push(kartica(INFO.voda, stevilo(INFO.okoli, nf(okroglo(sredina(e.transpiration_l_per_hot_day)), 0)), INFO.vodaEnota, INFO.vodaPoved));
     const max = Math.max(...INFO.hladC.map((x) => x[1]));
     const stolpci = `<ul class="ig-hlad">${INFO.hladC.map(([ime, s]) => `<li><span class="ime">${ime}</span><span class="os" aria-hidden="true"><i style="width:${s / max * 100}%"></i></span><span class="st">${s} °C</span></li>`).join('')}</ul>`;
-    // poudarjena kartica je Hlad, ker sloni na meritvah (Jan, 12. 12. 2026)
+    // poudarjena kartica je Hlad, ker sloni na meritvah
     K.push(kartica(INFO.hlad, stevilo(INFO.okoli, max), INFO.hladEnota, INFO.hladPoved, `${stolpci}<div class="ig-gumbi"><button type="button" class="gumb" data-dejanje="senca">${INFO.sencaGumb}</button></div>`));
     const kaplja = (x, r) => `<path class="ig-${r}" d="M${x + 14} 3c5 7 9 11 9 16a9 9 0 0 1-18 0c0-5 4-9 9-16z"/>`;
     const ok = st.okolica?.trees?.[d.id];
@@ -60,11 +60,11 @@ function kartice(d, e) {
   const k = e?.economics, V = [];
   if (k) {   // ekonomski kartici: ena številka, sredina razpona (formule in razponi so v pogledu »Podrobno«)
     V.push(kartica(INFO.storitve, stevilo(INFO.okoli, nf(okroglo(sredina(storitve(e))), 0)), INFO.storitveEnota, INFO.storitvePoved(nf(okroglo(sredina(storitve(e))), 0)), ''));
-    // osnovni pogled: samo cena enako velikega drevesa iz drevesnice, brez razlage in opomb (Jan, 12. 12. 2026). CAVAT ostane v pogledu »Podrobno«.
+    // osnovni pogled: samo cena enako velikega drevesa iz drevesnice, brez razlage in opomb. CAVAT ostane v pogledu »Podrobno«.
     const dbh = k.basal_area_cm2 ? premer(k.basal_area_cm2) : 0;
     const nad = dbh ? nadomestitev({ d: dbh, rodIme: rod(d.taxon?.scientificName), visina: d.metrics?.height_m?.value, agbKg: e.aboveground_biomass_kg }) : null;
     if (nad) {
-      // hrast: »raslo več kot sto let«, ostala drevesa: »raslo desetletja« (Jan, 12. 12. 2026)
+      // hrast: »raslo več kot sto let«, ostala drevesa: »raslo desetletja«
       V.push(kartica(INFO.vrednost, stevilo(INFO.okoli, nf(naSto(nad.nalozba), 0)), '€', INFO.vrednostPoved(rod(d.taxon?.scientificName) === 'Quercus' ? INFO.starostStaro : INFO.starostSicer)));
       V.push(kartica(LIST.eko.nadomestitev, stevilo(INFO.okoli, nf(naSto(nad.dunaj), 0)), '€', LIST.eko.dunaj(nad.sadik, nad.posajenih)));
     }
@@ -72,7 +72,7 @@ function kartice(d, e) {
   return K.join('') + (V.length ? `<div class="ig-vrednost"><h3>${INFO.vrednostSkupina}</h3><div>${V.join('')}</div></div>` : '');
 }
 
-// Fotografiji z dronom: prikažeta se samo prave fotografije, brez nadomestnih okvirjev (Jan, 12. 12. 2026).
+// Fotografiji z dronom: prikažeta se samo prave fotografije, brez nadomestnih okvirjev.
 // Dodata se v drevo.json kot photos.drone.zima in photos.drone.pomlad ({ file, alt }), brez spremembe kode.
 function zrak(d) {
   const f = (d.photos && d.photos.drone) || {};

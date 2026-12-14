@@ -29,13 +29,13 @@ export const PRIMERJAVA = {
   rodilnik: { 'rdeci-hrast': 'rdečega hrasta', breza: 'breze', lipa: 'lipe', javor: 'javorja', bukev: 'bukve', oreh: 'oreha' },
   ozKg: (kg) => `oziroma ${kg} kg`,
   vrstice: [['h', 'Višina', 'm', 1], ['k', 'Krošnja', 'm²', 0], ['dez', 'Zadržani dež', 'm³ na leto', 0], ['co2', 'Shranjeni CO₂', 't', 1], ['o2', 'Kisik', 'kg na leto', 0], ['pm10', 'Ujeti prašni delci', 'g na leto', 0], ['eur', 'Letne storitve', '€ na leto', 0], ['nad', 'Nadomestitev z mladimi drevesi', '€', 0], ['aln', 'Koliko je vredno to drevo', '€', 0]],
-  // vrstica nadomestitve: število mladih dreves in koliko jih je treba posaditi (Jan, 12. 12. 2026). CAVAT ostane samo v pogledu »Podrobno«.
-  nadSadik: (n, pos) => `${n} ${n === 1 ? 'mlado drevo' : n === 2 ? 'mladi drevesi' : n <= 4 ? 'mlada drevesa' : 'mladih dreves'}`,   // samo število dreves, ki na koncu zrastejo; število posajenih ostane v izračunu stroška (Jan, 13. 12. 2026)
+  // vrstica nadomestitve: število mladih dreves in koliko jih je treba posaditi. CAVAT ostane samo v pogledu »Podrobno«.
+  nadSadik: (n, pos) => `${n} ${n === 1 ? 'mlado drevo' : n === 2 ? 'mladi drevesi' : n <= 4 ? 'mlada drevesa' : 'mladih dreves'}`,   // samo število dreves, ki na koncu zrastejo; število posajenih ostane v izračunu stroška
 
   // pasica »Koliko dreves nadomesti to drevo?«
   pasica: 'Koliko dreves nadomesti to drevo?',
   merilaOpis: 'Merilo primerjave',
-  // strokovni pogled: okno »Formula in viri« ob vsaki vrstici primerjave (Jan, 13. 12. 2026)
+  // strokovni pogled: okno »Formula in viri« ob vsaki vrstici primerjave
   fOpis: 'Formula in viri', fZapri: 'Zapri', fKaj: 'Kaj se primerja', fFormula: 'Formula', fVhod: 'Vhodne mere', fVrednosti: 'Vrednosti', fRazmerje: 'Razmerje', fViri: 'Viri',
   fPremer: 'prsni premer', fKrosnja: 'krošnja', fVisina: 'višina', fOcena: 'ocena', fModel: 'modelno drevo', fRazpon: 'razpon', fDo: 'do', fBrezRazpona: 'modelna vrednost, brez razpona',
   fPosajenih: (n) => `posajenih ${n}, ker se približno tretjina sadik ne prime`,
